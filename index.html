@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 产业链零基础知识库（分享版）</title>
+<style>
+  :root{
+    --bg:#0f1320; --bg2:#161b2e; --card:#1b2238; --card2:#212a45;
+    --line:#2c3654; --ink:#e8ecf6; --ink2:#aab3cc; --ink3:#7d87a3;
+    --up:#2f6fff; --upbg:rgba(47,111,255,.12);
+    --mid:#7c4dff; --midbg:rgba(124,77,255,.12);
+    --down:#16b87f; --downbg:rgba(22,184,127,.12);
+    --gold:#f5a623; --goldbg:rgba(245,166,35,.12);
+    --red:#ff5b6a; --green:#16b87f;
+    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,#0c1020,#0f1320 40%,#11152a);
+    color:var(--ink);line-height:1.75;font-size:15.5px;
+    -webkit-font-smoothing:antialiased;padding-bottom:80px;
+  }
+  a{color:var(--up);text-decoration:none}
+  /* ===== 顶栏 ===== */
+  header.top{
+    position:sticky;top:0;z-index:100;
+    background:rgba(12,16,32,.85);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{max-width:1180px;margin:0 auto;padding:16px 24px}
+  .top h1{font-size:21px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+  .top h1 .badge{font-size:11px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--up),var(--mid));padding:3px 10px;border-radius:20px;letter-spacing:0}
+  .top .sub{color:var(--ink3);font-size:12.5px;margin-top:4px}
+  nav.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  nav.tabs button{
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    padding:9px 16px;border-radius:10px;font-size:14px;cursor:pointer;
+    font-weight:600;transition:.2s;font-family:inherit;
+  }
+  nav.tabs button:hover{border-color:var(--up);color:var(--ink)}
+  nav.tabs button.active{background:linear-gradient(90deg,var(--up),var(--mid));color:#fff;border-color:transparent}
+  /* ===== 容器 ===== */
+  main{max-width:1180px;margin:0 auto;padding:28px 24px}
+  section.page{display:none;animation:fade .4s ease}
+  section.page.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .lead{font-size:16px;color:var(--ink2);background:var(--card);border-left:4px solid var(--up);
+    padding:16px 20px;border-radius:0 12px 12px 0;margin-bottom:26px}
+  .lead b{color:var(--ink)}
+  h2.sec{font-size:23px;font-weight:800;margin:38px 0 6px;display:flex;align-items:center;gap:10px}
+  h2.sec .num{font-size:13px;color:#fff;background:var(--up);width:30px;height:30px;display:grid;place-items:center;border-radius:9px;flex:none}
+  h2.sec.mid .num{background:var(--mid)} h2.sec.down .num{background:var(--down)} h2.sec.gold .num{background:var(--gold)}
+  .sec-desc{color:var(--ink3);font-size:14px;margin-bottom:18px}
+  h3.h3{font-size:18px;font-weight:700;margin:26px 0 12px;padding-left:12px;border-left:3px solid var(--mid)}
+  /* ===== 卡片 ===== */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+  .layer-card{border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;border:1px solid}
+  .layer-up{background:var(--upbg);border-color:rgba(47,111,255,.35)}
+  .layer-mid{background:var(--midbg);border-color:rgba(124,77,255,.35)}
+  .layer-down{background:var(--downbg);border-color:rgba(22,184,127,.35)}
+  .layer-card h4{font-size:17px;font-weight:800;margin-bottom:6px}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:6px;font-weight:600;margin-right:6px}
+  .tag-up{background:var(--up);color:#fff} .tag-mid{background:var(--mid);color:#fff}
+  .tag-down{background:var(--down);color:#fff} .tag-gold{background:var(--gold);color:#1a1300}
+  .metaphor{background:var(--goldbg);border:1px dashed rgba(245,166,35,.5);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14.5px;color:#ffe1ab}
+  .metaphor::before{content:"💡 大白话：";font-weight:700;color:var(--gold)}
+  /* ===== 折叠 ===== */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  details[open]{border-color:var(--mid)}
+  summary{cursor:pointer;padding:15px 20px;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+  summary:hover{background:var(--card2)}
+  summary::-webkit-details-marker{display:none}
+  summary .arrow{color:var(--ink3);transition:.3s;font-size:13px}
+  details[open] summary .arrow{transform:rotate(180deg);color:var(--mid)}
+  .det-body{padding:0 20px 18px}
+  /* ===== 表格 ===== */
+  .tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--card2);color:var(--ink);font-weight:700;white-space:nowrap}
+  td{color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td.code{color:var(--gold);font-family:ui-monospace,monospace;white-space:nowrap;font-weight:600}
+  td.name{color:var(--ink);font-weight:600;white-space:nowrap}
+  .pos{color:var(--red)} .neg{color:var(--green)}
+  /* ===== 小元件 ===== */
+  ul.clean{list-style:none;padding:0} ul.clean li{padding:6px 0 6px 22px;position:relative;color:var(--ink2)}
+  ul.clean li::before{content:"▸";position:absolute;left:0;color:var(--mid);font-weight:700}
+  .pill{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 14px;margin:4px 6px 4px 0;font-size:13px;color:var(--ink2)}
+  .pill b{color:var(--ink)}
+  .chain-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;font-size:14px}
+  .chain-flow .node{background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-weight:600}
+  .chain-flow .arr{color:var(--mid);font-weight:800}
+  .imgwrap{text-align:center;margin:18px 0}
+  .imgwrap img{max-width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .imgwrap .cap{color:var(--ink3);font-size:12.5px;margin-top:8px}
+  .note{background:var(--goldbg);border:1px solid rgba(245,166,35,.4);border-radius:10px;padding:14px 18px;font-size:13.5px;color:#ffe1ab;margin:16px 0}
+  .warn{background:rgba(255,91,106,.1);border:1px solid rgba(255,91,106,.4);border-radius:10px;padding:14px 18px;font-size:13.5px;color:#ffb3ba;margin:16px 0}
+  .step{display:flex;gap:14px;margin-bottom:14px}
+  .step .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--up),var(--mid));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .step .c{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .step .c h4{font-size:16px;margin-bottom:4px}
+  .timeline{position:relative;padding-left:28px;margin:20px 0}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;margin-bottom:18px}
+  .tl-item::before{content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--mid);border:3px solid var(--bg)}
+  .tl-item h4{font-size:15.5px;color:var(--ink)}
+  .kpi{display:inline-flex;flex-direction:column;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:4px 8px 4px 0}
+  .kpi .v{font-size:20px;font-weight:800;color:var(--up)} .kpi .l{font-size:11.5px;color:var(--ink3)}
+  footer{max-width:1180px;margin:40px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;text-align:center}
+  .sign{color:var(--ink2);font-weight:600;margin-top:6px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+  .toc a{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:8px;font-size:13px;color:var(--ink2)}
+  .toc a:hover{border-color:var(--up);color:var(--ink)}
+  .hl{color:var(--gold);font-weight:700}
+  .em-up{color:#6f9fff;font-weight:700} .em-mid{color:#a98aff;font-weight:700} .em-down{color:#4fd6a6;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>🧠 AI 产业链知识库 <span class="badge">零基础 · 上手版</span></h1>
+    <div class="sub">从看懂产业链 → 投资布局 → 事业规划，一页读完 · 数据时点 2026/06/21</div>
+    <nav class="tabs" id="tabs">
+      <button class="active" data-p="p0">🚀 开篇导读</button>
+      <button data-p="p1">🔍 看懂产业链</button>
+      <button data-p="p2">💰 投资布局</button>
+      <button data-p="p3">🎯 事业规划</button>
+      <button data-p="p4">📚 学习路径+术语</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ P0 导读 ============ -->
+<section class="page show" id="p0">
+  <div class="lead">
+    这套知识库拆成了 <b>四块</b>：先用大白话带你<b>看懂整条产业链</b>（认知打底），
+    再给一张<b>投资标的地图</b>（逻辑框架 + A/港/美股梳理），然后结合广告营销从业背景聊<b>事业迁移路径</b>，
+    最后配一条<b>零基础学习路线 + 术语速查</b>。每个模块都能折叠展开，慢慢来 🐱
+  </div>
+
+  <h2 class="sec"><span class="num">★</span>一分钟先建立全局认知</h2>
+  <div class="sec-desc">不用记任何公司名，先把"一块蛋糕"的比喻刻进脑子，后面所有内容都挂在这个框架上。</div>
+
+  <div class="card">
+    <div class="chain-flow">
+      <span class="node" style="border-color:var(--up);color:#6f9fff">① 上游<br><small style="color:var(--ink3);font-weight:400">元器件+设备</small></span>
+      <span class="arr">→</span>
+      <span class="node" style="border-color:var(--mid);color:#a98aff">② 中游<br><small style="color:var(--ink3);font-weight:400">核心芯片+服务器</small></span>
+      <span class="arr">→</span>
+      <span class="node" style="border-color:var(--down);color:#4fd6a6">③ 下游<br><small style="color:var(--ink3);font-weight:400">大模型+应用</small></span>
+    </div>
+    <div class="metaphor">把 AI 产业想成做一块大蛋糕：<b>上游</b>是卖烤箱、模具、面粉的（造芯片的设备和原材料）；<b>中游</b>是真正把蛋糕胚烤出来的（GPU 芯片、服务器，整个产业的心脏）；<b>下游</b>是抹奶油、做造型、卖给顾客的（大模型和各种 AI 应用，离我们最近）。</div>
+    <div class="grid g3">
+      <div class="layer-card layer-up">
+        <span class="tag tag-up">上游</span><h4>元器件 + 设备</h4>
+        <p style="color:var(--ink2);font-size:13.5px">不直接做芯片，但芯片和数据中心离开他们一天都建不起来。半导体设备、光模块、CPO、液冷、电源、PCB……</p>
+      </div>
+      <div class="layer-card layer-mid">
+        <span class="tag tag-mid">中游</span><h4>核心芯片 + 服务器</h4>
+        <p style="color:var(--ink2);font-size:13.5px">整个产业的心脏。GPU/AI 芯片、HBM 存储、AI 服务器整机柜，算力的实际载体。</p>
+      </div>
+      <div class="layer-card layer-down">
+        <span class="tag tag-down">下游</span><h4>大模型 + 应用</h4>
+        <p style="color:var(--ink2);font-size:13.5px">离用户最近、最容易理解。大模型（OpenAI/DeepSeek）、AI Agent、AI 应用（广告/办公/视频）。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec gold"><span class="num">●</span>这套库基于什么材料</h2>
+  <div class="card">
+    <p style="color:var(--ink2)">来源是你提供的 <b style="color:var(--ink)">《AI 产业链系列报告 2026年5月》</b>（20 份券商级行业研报）+ <b style="color:var(--ink)">《AI 产业链全景图 2026/06/21 版》</b>。我把里面零散的数据、公司、逻辑做了零基础化的二次梳理。</p>
+    <div style="margin-top:14px">
+      <span class="kpi"><span class="v">20</span><span class="l">份行业研报</span></span>
+      <span class="kpi"><span class="v">3</span><span class="l">大产业层级</span></span>
+      <span class="kpi"><span class="v">18</span><span class="l">细分赛道</span></span>
+      <span class="kpi"><span class="v">100+</span><span class="l">代表公司</span></span>
+    </div>
+  </div>
+  <div class="warn"><b>⚠️ 重要声明：</b>本知识库为<b>学习与认知用途</b>，所有公司、代码、数据均整理自公开研报，<b>不构成任何投资建议</b>。市场有风险，任何决策请以上市公司最新公告与季报为准，并结合自身风险承受能力独立判断。</div>
+</section>
+
+<!-- ============ P1 看懂产业链 ============ -->
+<section class="page" id="p1">
+  <div class="lead">这一块是<b>地基</b>。我不会一上来甩公司名，而是先告诉你<b>每个环节在干嘛、为什么重要、用什么比喻能记住</b>。读完这章，你再看任何 AI 新闻都能对号入座 🐱</div>
+
+  <div class="imgwrap">
+    <img src="assets/chain.png" alt="AI产业链图谱">
+    <div class="cap">▲ 一页纸全景图：上游(蓝) → 中游(紫) → 下游(绿)，建议配合下方文字一起看</div>
+  </div>
+
+  <div class="toc">
+    <a href="#a-up">🔵 上游 · 8 个环节</a>
+    <a href="#a-mid">🟣 中游 · 3 个环节</a>
+    <a href="#a-down">🟢 下游 · 2 个环节</a>
+    <a href="#a-hot">🔥 2026 最火趋势</a>
+  </div>
+
+  <!-- 上游 -->
+  <h2 class="sec" id="a-up"><span class="num">🔵</span>上游：元器件 + 设备（蛋糕底座）</h2>
+  <div class="sec-desc">关键词：<span class="hl">卖铲子的</span>。AI 再火，这些基础设施都得先建。下面 8 个环节按重要度排。</div>
+
+  <details open>
+    <summary><span>1️⃣ 半导体设备 —— 造芯片的"机床"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">要做月饼，先得有月饼模具。设备厂就是卖模具的——不做芯片，但所有芯片都得用它的设备造出来。</div>
+      <p style="color:var(--ink2)">芯片制造分光刻、刻蚀、薄膜沉积、清洗、抛光等几十道工序，每一道都要专门的"机床"。这个环节<b class="em-up">技术壁垒最高、最卡脖子</b>。</p>
+      <ul class="clean">
+        <li><b>国际四大金刚：</b>ASML（荷兰，光刻机独家垄断）、AMAT 应用材料（美，全能）、Lam 泛林（美，刻蚀）、TEL 东京电子（日，涂胶显影）、KLA（检测）</li>
+        <li><b>国产六小龙（全 A 股）：</b>北方华创、中微公司、拓荆科技、华海清科、盛美上海、芯源微 —— 国产替代主线</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>2️⃣ 光模块 & 光模块设备 —— 数据中心的"光纤水管"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">GPU 之间要互相喊话，光模块就是把电信号翻译成光信号的"翻译插头"。一台 GB200 机柜要插几百个，单价 1 万–5 万元。</div>
+      <p style="color:var(--ink2)">AI 集群里成千上万张 GPU 要高速互联，靠的就是光模块。AI 越大、机柜越多，光模块需求越爆炸，是<b class="em-up">最直接受益于算力建设的环节之一</b>。</p>
+      <span class="pill"><b>中际旭创</b> 800G/1.6T 全球第一</span>
+      <span class="pill"><b>新易盛</b> 紧追、毛利最高</span>
+      <span class="pill"><b>天孚通信</b> 光器件/光引擎</span>
+      <span class="pill"><b>Coherent / Lumentum</b> 上游激光芯片</span>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>3️⃣ CPO 共封装光学 —— 2026 最热概念 🔥</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">传统光模块像"插在电脑上的 U 盘"；CPO 直接把光引擎焊到交换芯片旁边，距离从厘米缩到毫米，功耗砍一半。AI 集群越大越费电，CPO 就是省电省钱的下一代方案。</div>
+      <p style="color:var(--ink2)"><b>2026 已发生：</b>英伟达 GTC 2026 发布 Spectrum-X Photonics CPO 交换机量产，单端口功耗 30W→9W；谷歌 2026/4 下单 1200 万只 NPO 光模块（120–150 亿元）。</p>
+      <p style="color:var(--ink3);font-size:13px;margin-top:8px">📌 关键认知：CPO 与传统可插拔光模块<b>长期共存</b>——机柜内用 CPO，跨机柜继续用可插拔。CPO 真正放量预计 2027 下半年。</p>
+      <span class="pill"><b>天孚通信</b> 光引擎价值量提升最确定</span>
+      <span class="pill"><b>太辰光</b> 光纤 Shuffle Box</span>
+      <span class="pill"><b>源杰科技</b> EML 光芯片</span>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>4️⃣ 液冷 —— AI 服务器的"水冷电脑"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">一颗 B200 GPU 约 1200W，一台 GB200 机柜≈120kW（等于 60 台空调同时开），风扇根本吹不动了，必须用液体直接冲到芯片上降温。</div>
+      <p style="color:var(--ink2)">液冷已从"可选项"变成 AI 服务器的<b class="em-up">刚需</b>。两条路线：<b>冷板式</b>（性价比高、主流）、<b>浸没式</b>（能效极致 PUE 1.04）。</p>
+      <span class="pill"><b>英维克</b> 冷板+浸没全链条</span>
+      <span class="pill"><b>曙光数创</b> 浸没式龙头</span>
+      <span class="pill"><b>申菱环境</b> 华为供应链</span>
+      <span class="pill"><b>Vertiv</b> 北美龙头</span>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>5️⃣ 电源 / HVDC 高压直流 —— 800V 是新主线</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">机柜功率冲到 120kW，传统市电转换损耗太大、太浪费，要升级成 800V 高压直流供电——这是英伟达 Rubin 时代点名的硬要求。</div>
+      <span class="pill"><b>麦格米特</b> HVDC 模块效率>97%</span>
+      <span class="pill"><b>科华数据</b> 800V 就绪</span>
+      <span class="pill"><b>欧陆通</b> 服务器电源</span>
+      <span class="pill"><b>Vertiv/Eaton/施耐德</b> 海外三巨头</span>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>6️⃣ AI 电子：PCB + 连接器 + 铜连接 —— A股最直接受益链</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">PCB 是所有芯片的"插座板和地基"，铜缆是机柜内的"高速公路"。机柜越复杂，这些东西用量越疯狂涨价。</div>
+      <p style="color:var(--ink2)"><b>关键数据：</b>英伟达 Rubin VR200 机柜 PCB 价值量比 GB300 暴涨 <span class="pos">+233%</span>；GB300 机柜需 7500 根 224G 铜缆。单机柜价值量爆炸。</p>
+      <span class="pill"><b>胜宏科技</b> Rubin 78层背板独占70%</span>
+      <span class="pill"><b>沪电股份</b> 22层以上背板全球第一</span>
+      <span class="pill"><b>深南电路</b> PCB+封装基板</span>
+      <span class="pill"><b>立讯精密</b> 224G铜缆大单</span>
+    </div>
+  </details>
+
+  <!-- 中游 -->
+  <h2 class="sec mid" id="a-mid"><span class="num">🟣</span>中游：核心芯片 + 服务器（蛋糕主体）</h2>
+  <div class="sec-desc">关键词：<span class="hl">算力的心脏</span>。这是整个产业最核心、价值量最大的部分。</div>
+
+  <details open>
+    <summary><span>1️⃣ GPU / AI 芯片 —— 整个产业的"发动机"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">GPU 就是 AI 的大脑+发动机。训练一个大模型，本质就是几万张 GPU 一起算几个月。谁掌握最强 GPU，谁就掌握 AI 话语权。</div>
+      <p style="color:var(--ink2)"><b>海外双雄：</b>英伟达（CUDA 生态+绝对垄断，Rubin R100 2026H2 量产）、AMD（MI400，HBM 容量反超）。<b>国产突围：</b>华为昇腾（唯一万亿参数全栈）、寒武纪、摩尔线程、沐曦、壁仞——受制程限制但<b class="em-mid">国产替代叙事最强</b>。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>2️⃣ 存储芯片 HBM / DRAM / NAND —— 芯片的"贴身记忆体"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">HBM 就像 GPU 的"贴身大脑缓存"。一颗 B200/Rubin 周围要焊 8–12 颗 HBM，占 GPU 成本的 40%！没有 HBM，再强的 GPU 也跑不动。</div>
+      <span class="pill"><b>SK海力士</b> HBM 全球第一</span>
+      <span class="pill"><b>三星</b> 资金最雄厚</span>
+      <span class="pill"><b>美光</b> 美系唯一</span>
+      <span class="pill"><b>兆易创新</b> A股最纯存储</span>
+      <span class="pill"><b>长鑫/长存</b> 国产希望(未上市)</span>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>3️⃣ AI 服务器 / 整机柜 —— 把芯片组装成"算力工厂"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">把 GPU、CPU、HBM、电源、液冷全部装进一个机柜，就成了一台"算力工厂"。服务器厂就是这个总装环节。</div>
+      <span class="pill"><b>工业富联</b> ODM代工全球第一>40%</span>
+      <span class="pill"><b>浪潮信息</b> 国内份额>50%</span>
+      <span class="pill"><b>中科曙光</b> 超算/浸没液冷</span>
+      <span class="pill"><b>Supermicro/Dell/HPE</b> 北美</span>
+    </div>
+  </details>
+
+  <!-- 下游 -->
+  <h2 class="sec down" id="a-down"><span class="num">🟢</span>下游：大模型 + 应用（蛋糕奶油层）</h2>
+  <div class="sec-desc">关键词：<span class="hl">离你最近</span>。这是你日常能直接用到、也最容易理解的一层，更和你的广告营销老本行强相关。</div>
+
+  <details open>
+    <summary><span>1️⃣ 大模型 —— AI 的"大脑底座"</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">大模型就是 AI 的"通用大脑"，训练一次烧几十亿。其他所有 AI 应用都是调用这个大脑的能力来干活。</div>
+      <p style="color:var(--ink2)"><b>海外：</b>OpenAI（已秘交IPO，估值目标 $1万亿）、Anthropic（Claude，估值反超 OpenAI）、Google Gemini、xAI、Meta Llama。</p>
+      <p style="color:var(--ink2)"><b>国内：</b>字节豆包（MAU 第一）、DeepSeek（开源+极致性价比）、智谱（已港股上市）、MiniMax、月之暗面 Kimi、通义/文心/混元/讯飞。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>2️⃣ AI 应用 —— 真正把 AI 变成钱的一层 💼 (和你最相关)</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <div class="metaphor">应用层就是"把 AI 大脑装进具体工具里卖钱"。其中 <b>AI 广告/营销</b> 这条线，正是你 12 年老本行被 AI 重构的主战场。</div>
+      <p style="color:var(--ink2)"><b style="color:#4fd6a6">🎯 AI 广告/营销（重点关注）：</b>AppLovin（AXON AI 引擎，AI 变现样板）、The Trade Desk（独立 DSP 龙头）、Meta/Google；国内：巨量/腾讯广告/阿里妈妈三大平台 AI 化、蓝色光标等。</p>
+      <p style="color:var(--ink2)"><b>To C 应用：</b>ChatGPT、可灵、海螺、美图秀秀。<b>To B 应用：</b>Salesforce、Adobe、金山WPS、用友、金蝶。</p>
+    </div>
+  </details>
+
+  <!-- 热点 -->
+  <h2 class="sec gold" id="a-hot"><span class="num">🔥</span>2026 最火趋势专题</h2>
+  <div class="sec-desc">这些是研报里反复强调的<span class="hl">未来 5–10 年核心叙事</span>，看新闻时高频出现，建议重点记住。</div>
+
+  <div class="card">
+    <h3 class="h3" style="border-color:var(--gold)">物理 AI（Physical AI）—— 黄仁勋说的"第三波 AI"</h3>
+    <div class="chain-flow">
+      <span class="node">①生成式AI<br><small style="color:var(--ink3)">ChatGPT</small></span><span class="arr">→</span>
+      <span class="node">②智能体AI<br><small style="color:var(--ink3)">Agent</small></span><span class="arr">→</span>
+      <span class="node" style="border-color:var(--gold);color:var(--gold)">③物理AI<br><small style="color:var(--ink3)">走出屏幕操控真实世界</small></span>
+    </div>
+    <p style="color:var(--ink2)">= 人形机器人 + 自动驾驶 + 世界模型 + 具身智能 + AI4Science，是 2026–2030 的核心叙事。</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h4 style="color:var(--gold)">🤖 人形机器人（2026 量产元年）</h4><p style="color:var(--ink2);font-size:13.5px">宇树科技（拟科创板）、智元机器人（已借壳）、Figure AI、特斯拉 Optimus、波士顿动力。</p></div>
+    <div class="card"><h4 style="color:var(--gold)">🚗 自动驾驶（最先商业化）</h4><p style="color:var(--ink2);font-size:13.5px">特斯拉 FSD、Waymo、小马智行、文远知行、Momenta（物理AI第一股候选）、地平线。</p></div>
+    <div class="card"><h4 style="color:var(--gold)">🧬 AI4Science（AI 制药）</h4><p style="color:var(--ink2);font-size:13.5px">AlphaFold 3、晶泰科技（470亿港元订单）、英矽智能、剂泰科技（认购6900倍）。</p></div>
+    <div class="card"><h4 style="color:var(--gold)">💻 Agent / AI 编程 / AI 视频</h4><p style="color:var(--ink2);font-size:13.5px">Manus、Cursor（估值>$100亿）、Claude Code、Sora 2、可灵 Kling、字节扣子。</p></div>
+  </div>
+
+  <div class="card" style="background:var(--card2)">
+    <h3 class="h3">📌 产业逻辑链速记（背下来这句话就够了）</h3>
+    <div class="chain-flow" style="font-size:13.5px">
+      <span class="node">大模型军备竞赛</span><span class="arr">→</span>
+      <span class="node">疯狂买GPU</span><span class="arr">→</span>
+      <span class="node">建数据中心</span><span class="arr">→</span>
+      <span class="node">带动光模块/液冷/电源/PCB</span><span class="arr">→</span>
+      <span class="node">设备厂卖铲子</span>
+    </div>
+    <p style="color:var(--ink2);margin-top:10px">一句话：<b class="hl">下游烧钱训模型 → 中游卖算力 → 上游卖设备和零件</b>。钱从下游流向上游，确定性反而从上游往下游递减。</p>
+  </div>
+</section>
+
+<!-- ============ P2 投资布局 ============ -->
+<section class="page" id="p2">
+  <div class="warn"><b>⚠️ 先把丑话说前面：</b>下面全部是<b>研报信息的结构化整理 + 投资逻辑科普</b>，<b>不是荐股、不构成任何投资建议</b>。任何标的都可能大幅波动甚至亏损。对零基础者更建议<b>先用逻辑框架建立认知，再用 ETF/分散方式参与</b>，而非追单一个股。决策请独立判断、量力而行 🐱</div>
+
+  <div class="lead">投资这块我给你三层东西：<b>① 怎么想（配置逻辑）→ ② 看什么（环节强弱）→ ③ 有哪些标的（地图）</b>。先建立框架，再看清单。</div>
+
+  <!-- 配置逻辑 -->
+  <h2 class="sec"><span class="num">①</span>配置逻辑：用"确定性 vs 弹性"给自己分层</h2>
+  <div class="sec-desc">不同环节的风险收益特征完全不同，先想清楚你买的是"确定性"还是"赔率"。</div>
+
+  <div class="grid g3">
+    <div class="card" style="border-color:rgba(47,111,255,.4)">
+      <span class="tag tag-up">打底仓 · 高确定性</span>
+      <h4 style="margin:8px 0">算力基础设施</h4>
+      <p style="color:var(--ink2);font-size:13.5px">光模块、PCB、液冷、电源、服务器。<b class="em-up">逻辑：</b>不管哪家大模型赢，算力都得建，"卖铲子"确定性最高。</p>
+      <p style="color:var(--ink3);font-size:12.5px;margin-top:8px">📌 适合作为底仓，跟随 AI 资本开支景气度。</p>
+    </div>
+    <div class="card" style="border-color:rgba(124,77,255,.4)">
+      <span class="tag tag-mid">核心仓 · 高壁垒</span>
+      <h4 style="margin:8px 0">芯片 + 存储</h4>
+      <p style="color:var(--ink2);font-size:13.5px">GPU、HBM、半导体设备。<b class="em-mid">逻辑：</b>壁垒最高、价值量最大，但估值也最贵、波动大，含国产替代主题。</p>
+      <p style="color:var(--ink3);font-size:12.5px;margin-top:8px">📌 龙头确定性强，国产链弹性大但要承受波动。</p>
+    </div>
+    <div class="card" style="border-color:rgba(245,166,35,.4)">
+      <span class="tag tag-gold">弹性仓 · 高赔率</span>
+      <h4 style="margin:8px 0">应用 + 趋势主题</h4>
+      <p style="color:var(--ink2);font-size:13.5px">AI 应用、机器人、AI 制药、CPO、Agent。<b class="hl">逻辑：</b>想象空间大、可能十倍，但兑现不确定、容易炒概念。</p>
+      <p style="color:var(--ink3);font-size:12.5px;margin-top:8px">📌 小仓位参与，严控比例，赚赔率的钱。</p>
+    </div>
+  </div>
+
+  <div class="note">💡 <b>给零基础的实操建议（非投资建议）：</b>如果刚起步，最省心的路径是 <b>"宽基/科技 ETF 打底 + 行业主题 ETF（如芯片/AI/算力 ETF）做方向 + 极小仓位个股满足学习欲"</b>。ETF 自带分散，能避免在不熟悉的个股上踩雷，又能完整吃到产业 β。</div>
+
+  <!-- 环节强弱 -->
+  <h2 class="sec mid"><span class="num">②</span>环节强弱速判：哪些逻辑最硬</h2>
+  <div class="sec-desc">研报里反复强调的"确定性排序"，帮你快速判断一条新闻含金量。</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>环节</th><th>确定性</th><th>核心逻辑（一句话）</th><th>主要风险</th></tr></thead>
+      <tbody>
+        <tr><td class="name">光模块/CPO</td><td><span class="pos">★★★★★</span></td><td>AI集群必需品，量价齐升，国产份额全球领先</td><td>CPO技术路线切换、估值高</td></tr>
+        <tr><td class="name">PCB/铜连接</td><td><span class="pos">★★★★★</span></td><td>单机柜价值量暴涨+233%，A股最直接受益</td><td>依赖英伟达迭代节奏</td></tr>
+        <tr><td class="name">HBM/存储</td><td><span class="pos">★★★★☆</span></td><td>占GPU成本40%，量价齐升，三大原厂垄断</td><td>周期性、国产仍未规模化</td></tr>
+        <tr><td class="name">半导体设备</td><td><span class="pos">★★★★☆</span></td><td>卡脖子+国产替代双逻辑</td><td>高端制程代差、禁运</td></tr>
+        <tr><td class="name">液冷/电源</td><td><span class="pos">★★★★☆</span></td><td>从可选变刚需，800V/液冷渗透率提升</td><td>毛利偏低、竞争加剧</td></tr>
+        <tr><td class="name">GPU(海外)</td><td><span class="pos">★★★★☆</span></td><td>英伟达绝对垄断+CUDA生态</td><td>估值高、对华限售</td></tr>
+        <tr><td class="name">GPU(国产)</td><td><span style="color:var(--gold)">★★★☆☆</span></td><td>国产替代叙事最强、弹性最大</td><td>制程受限、多数仍亏损</td></tr>
+        <tr><td class="name">AI应用/营销</td><td><span style="color:var(--gold)">★★★☆☆</span></td><td>离变现最近，但格局未定</td><td>概念炒作多、增速波动大</td></tr>
+        <tr><td class="name">机器人/AI制药</td><td><span style="color:var(--gold)">★★☆☆☆</span></td><td>赔率最高、十年叙事</td><td>商业化早期、多数未盈利</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 标的地图 -->
+  <h2 class="sec down"><span class="num">③</span>标的地图：按环节查公司（仅供学习）</h2>
+  <div class="sec-desc">点开每个环节看代表公司、代码与优劣势。<b style="color:var(--gold)">数据时点 2026/06，请以最新公告为准。</b></div>
+
+  <details open>
+    <summary><span>🔵 上游 · 半导体设备</span><span class="arrow">▼</span></summary>
+    <div class="det-body"><div class="tw"><table>
+      <thead><tr><th>公司</th><th>代码</th><th>干什么</th><th>优势</th><th>劣势</th></tr></thead>
+      <tbody>
+        <tr><td class="name">北方华创</td><td class="code">002371</td><td>刻蚀/薄膜/清洗全平台</td><td>国内龙头、产品线最全</td><td>高端制程有代差</td></tr>
+        <tr><td class="name">中微公司</td><td class="code">688012</td><td>介质刻蚀</td><td>全球第一梯队</td><td>单环节、规模小</td></tr>
+        <tr><td class="name">拓荆科技</td><td class="code">688072</td><td>CVD/ALD薄膜沉积</td><td>HBM薄膜独苗</td><td>客户集中</td></tr>
+        <tr><td class="name">华海清科</td><td class="code">688120</td><td>CMP抛光</td><td>国产替代率最高</td><td>品类单一</td></tr>
+        <tr><td class="name">盛美上海</td><td class="code">688082</td><td>清洗+电镀</td><td>单片清洗全球前列</td><td>美国诉讼遗留</td></tr>
+        <tr><td class="name">ASML/AMAT/LRCX/TEL</td><td class="code">海外</td><td>光刻/薄膜/刻蚀/涂胶</td><td>四大金刚、不可替代</td><td>对华禁运、周期性</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
+
+  <details>
+    <summary><span>🔵 上游 · 光模块 / CPO</span><span class="arrow">▼</span></summary>
+    <div class="det-body"><div class="tw"><table>
+      <thead><tr><th>公司</th><th>代码</th><th>看点</th><th>优势</th><th>劣势</th></tr></thead>
+      <tbody>
+        <tr><td class="name">中际旭创</td><td class="code">300308</td><td>800G/1.6T全球第一，谷歌NPO订单拿60%</td><td>份额>30%，客户=英伟达+谷歌+Meta</td><td>估值高、CPO替代焦虑</td></tr>
+        <tr><td class="name">新易盛</td><td class="code">300502</td><td>800G/1.6T紧追旭创</td><td>毛利率行业最高</td><td>客户集中</td></tr>
+        <tr><td class="name">天孚通信</td><td class="code">300394</td><td>光器件+光引擎</td><td>CPO时代价值量提升最确定</td><td>体量小于模块厂</td></tr>
+        <tr><td class="name">华工科技</td><td class="code">000988</td><td>3.2T NPO已落地</td><td>央企+全产业链</td><td>AI占比不如旭创纯</td></tr>
+        <tr><td class="name">光迅科技</td><td class="code">002281</td><td>3.2T硅光NPO首发</td><td>央企、硅光自研</td><td>增长偏稳</td></tr>
+        <tr><td class="name">Marvell</td><td class="code">MRVL.US</td><td>DSP(光模块"大脑")</td><td>800G/1.6T DSP事实垄断</td><td>强依赖云客户</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
+
+  <details>
+    <summary><span>🔵 上游 · 液冷 / 电源 / PCB / 铜连接</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <p style="color:var(--ink3);font-size:13px;margin-bottom:8px">液冷</p>
+      <div class="tw"><table>
+        <thead><tr><th>公司</th><th>代码</th><th>路线</th><th>优势</th></tr></thead>
+        <tbody>
+          <tr><td class="name">英维克</td><td class="code">002837</td><td>冷板+浸没全链条</td><td>端到端、绑阿里腾讯</td></tr>
+          <tr><td class="name">曙光数创</td><td class="code">872808</td><td>浸没式(相变)龙头</td><td>浸没专利最多</td></tr>
+          <tr><td class="name">申菱环境</td><td class="code">301018</td><td>液冷+风冷融合</td><td>华为供应链</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--ink3);font-size:13px;margin:14px 0 8px">电源 / HVDC</p>
+      <div class="tw"><table>
+        <thead><tr><th>公司</th><th>代码</th><th>看点</th></tr></thead>
+        <tbody>
+          <tr><td class="name">麦格米特</td><td class="code">002851</td><td>800V模块效率>97%，有望进英伟达供应链</td></tr>
+          <tr><td class="name">科华数据</td><td class="code">002335</td><td>HVDC先行者、800V就绪</td></tr>
+          <tr><td class="name">欧陆通</td><td class="code">300870</td><td>国内大厂电源核心</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--ink3);font-size:13px;margin:14px 0 8px">PCB / 铜连接（A股最直接受益，业绩已兑现）</p>
+      <div class="tw"><table>
+        <thead><tr><th>公司</th><th>代码</th><th>2025营收</th><th>净利增速</th><th>壁垒</th></tr></thead>
+        <tbody>
+          <tr><td class="name">胜宏科技</td><td class="code">300476</td><td>192.9亿</td><td class="pos">+273.5%</td><td>Rubin 78层背板独占70%</td></tr>
+          <tr><td class="name">沪电股份</td><td class="code">002463</td><td>189.5亿</td><td class="pos">+52.9%</td><td>22层以上背板全球第一</td></tr>
+          <tr><td class="name">深南电路</td><td class="code">002916</td><td>236.5亿</td><td class="pos">+74.5%</td><td>PCB+封装基板全价值链</td></tr>
+          <tr><td class="name">立讯精密</td><td class="code">002475</td><td>—</td><td>—</td><td>英伟达224G铜缆大单</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>🟣 中游 · GPU / 存储 / 服务器</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <p style="color:var(--ink3);font-size:13px;margin-bottom:8px">GPU / AI 芯片</p>
+      <div class="tw"><table>
+        <thead><tr><th>厂商</th><th>代码</th><th>旗舰/看点</th><th>优势</th><th>劣势</th></tr></thead>
+        <tbody>
+          <tr><td class="name">英伟达</td><td class="code">NVDA.US</td><td>Rubin R100（2026H2）</td><td>CUDA生态+绝对垄断</td><td>对华限售、估值高</td></tr>
+          <tr><td class="name">AMD</td><td class="code">AMD.US</td><td>MI400系列</td><td>HBM容量超英伟达</td><td>软件生态落后</td></tr>
+          <tr><td class="name">华为昇腾</td><td class="code">未上市</td><td>910C已量产</td><td>国产唯一万亿全栈</td><td>制程受限</td></tr>
+          <tr><td class="name">寒武纪</td><td class="code">688256</td><td>思元690</td><td>互联网大厂订单放量</td><td>大客户依赖</td></tr>
+          <tr><td class="name">海光/摩尔线程/沐曦/壁仞</td><td class="code">A股/港股</td><td>国产替代弹性标的</td><td>叙事强、资金充裕</td><td>多数仍亏损、商业化早期</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--ink3);font-size:13px;margin:14px 0 8px">存储 HBM</p>
+      <div class="tw"><table>
+        <thead><tr><th>厂商</th><th>代码</th><th>优势</th><th>劣势</th></tr></thead>
+        <tbody>
+          <tr><td class="name">SK海力士</td><td class="code">韩股</td><td>HBM全球第一、直供Rubin</td><td>产能集中</td></tr>
+          <tr><td class="name">美光</td><td class="code">MU.US</td><td>美系唯一、进英伟达</td><td>体量小</td></tr>
+          <tr><td class="name">兆易创新</td><td class="code">603986</td><td>A股最纯存储、NOR龙头</td><td>HBM尚无</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--ink3);font-size:13px;margin:14px 0 8px">服务器 / 整机柜</p>
+      <div class="tw"><table>
+        <thead><tr><th>公司</th><th>代码</th><th>地位</th></tr></thead>
+        <tbody>
+          <tr><td class="name">工业富联</td><td class="code">601138</td><td>ODM代工全球第一>40%，GB200/300整机组装>70%独家</td></tr>
+          <tr><td class="name">浪潮信息</td><td class="code">000977</td><td>国内份额>50%</td></tr>
+          <tr><td class="name">中科曙光</td><td class="code">603019</td><td>政府/超算/科研壁垒</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>🟢 下游 · AI 营销 / 应用（与你强相关）</span><span class="arrow">▼</span></summary>
+    <div class="det-body"><div class="tw"><table>
+      <thead><tr><th>公司</th><th>代码</th><th>优势</th><th>劣势</th></tr></thead>
+      <tbody>
+        <tr><td class="name">AppLovin</td><td class="code">APP.US</td><td>AXON AI引擎，AI变现样板</td><td>SEC调查未决、波动大</td></tr>
+        <tr><td class="name">The Trade Desk</td><td class="code">TTD.US</td><td>独立DSP+CTV龙头</td><td>增速放缓</td></tr>
+        <tr><td class="name">Meta / Google</td><td class="code">META/GOOGL.US</td><td>广告+AI双轮</td><td>反垄断</td></tr>
+        <tr><td class="name">蓝色光标 / 利欧</td><td class="code">A股</td><td>A股AI+营销最直接标的</td><td>多为概念炒作</td></tr>
+        <tr><td class="name">智谱AI</td><td class="code">02513.HK</td><td>B端政企+学术(GLM)</td><td>C端弱</td></tr>
+      </tbody>
+    </table></div></div>
+  </details>
+
+  <div class="note">🧭 <b>把投资和认知打通的小习惯：</b>每看一条 AI 新闻，先问自己三件事——①它属于上/中/下游哪一层？②利好的是"卖铲子"还是"炒概念"？③是确定性逻辑还是赔率逻辑？坚持一个月，你的产业敏感度会甩开 90% 的散户 🐱</div>
+</section>
+
+<!-- ============ P3 事业规划 ============ -->
+<section class="page" id="p3">
+  <div class="lead">这块写给<b>广告 / 营销从业者</b>：如果你有多年行业经验、手握客户资源与商业嗅觉，核心结论先行——<b class="hl">你不需要转行做技术，而是要成为"懂 AI 的广告营销专家"，站在产业链下游应用层的红利位上</b>。</div>
+
+  <!-- 定位 -->
+  <h2 class="sec"><span class="num">①</span>先定位：你在产业链的什么位置？
+  </h2>
+  <div class="card">
+    <div class="chain-flow">
+      <span class="node" style="opacity:.5">上游 设备</span><span class="arr">→</span>
+      <span class="node" style="opacity:.5">中游 算力</span><span class="arr">→</span>
+      <span class="node" style="border-color:var(--down);color:#4fd6a6;opacity:1">下游 · AI 应用 · <b>AI 营销/广告</b> ← 你在这</span>
+    </div>
+    <p style="color:var(--ink2)">好消息是：<b class="em-down">你天然就在 AI 兑现价值最快的一层</b>。上游中游再火，最终都要靠下游应用变现；而广告营销正是 AI 应用里<b>商业化最成熟、ROI 最清晰</b>的场景之一（AppLovin、巨量引擎都是活样板）。你的优势不是去和技术人卷模型，而是把 12 年的<b>行业 Know-how + 客户关系 + 商业嗅觉</b>嫁接到 AI 工具上。</p>
+  </div>
+
+  <!-- 风险与机会 -->
+  <h2 class="sec mid"><span class="num">②</span>看清 AI 对广告销售岗的"威胁 vs 机会"</h2>
+  <div class="grid g2">
+    <div class="card" style="border-color:rgba(255,91,106,.4)">
+      <h4 style="color:var(--red)">⚠️ 会被 AI 替代/挤压的部分</h4>
+      <ul class="clean">
+        <li>标准化的投放操作、出报表、调价（平台 AI 自动化，如巨量"AI 投放"）</li>
+        <li>基础素材产出（AI 文案/图片/视频batch生成）</li>
+        <li>纯信息差型的"代客操作"价值快速贬值</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(22,184,127,.4)">
+      <h4 style="color:var(--green)">✅ AI 替代不了、反而放大的部分</h4>
+      <ul class="clean">
+        <li><b>行业深度</b>：你所在垂直行业的客户决策链、获客痛点、转化路径——AI 不懂"这个行业的客户到底愁什么"</li>
+        <li><b>客户信任关系</b>：大客户维护、存量客户提收靠的是人</li>
+        <li><b>把 AI 能力翻译成客户生意增长</b>的咨询能力</li>
+        <li><b>策略型专项</b>（如全域营销建模），AI 是工具，操盘的是人</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">💡 <b>一句话心法：</b>AI 不会取代销售，但<b class="hl">"会用 AI 的销售"会取代"不会用 AI 的销售"</b>。你的护城河 = 行业 Know-how × 客户关系 × AI 工具杠杆。</div>
+
+  <!-- 三条路径 -->
+  <h2 class="sec down"><span class="num">③</span>三条可选的事业迁移路径</h2>
+  <div class="sec-desc">按"离现状的远近"排序，你可以并行试，也可以分阶段走。</div>
+
+  <details open>
+    <summary><span>路径 A：体制内增强 —— 成为"细分行业 AI 营销专家"（最稳）</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <p style="color:var(--ink2)">不离开现有平台，把 AI 变成你的<b class="em-down">个人差异化标签</b>。当同行还在用老打法时，你已经是那个"能用 AI 帮客户降本增效"的人。</p>
+      <ul class="clean">
+        <li>把 AI 工具（豆包/Kimi/即梦/可灵）做成<b>客户提案的标准武器</b>：AI 生成营销素材、AI 写种草文案、AI 做竞品分析</li>
+        <li>围绕<b>存量客户提收</b>方向，沉淀一套"AI 辅助客户诊断 → 提案 → 提效"的方法论，形成可复制的 SOP</li>
+        <li>向团队与管理层输出"AI×行业"的打法，成为团队该方向的 go-to person，让汇报与抽问时都有亮点</li>
+      </ul>
+      <p style="color:var(--ink3);font-size:13px;margin-top:8px">📌 价值：最低风险、立刻能做、直接提升当下业绩和话语权。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>路径 B：横向跃迁 —— 转向 AI 营销服务商 / 解决方案角色（进阶）</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <p style="color:var(--ink2)">把视角从"卖单一平台流量"升级到"帮客户做 AI 时代的整体营销解决方案"。这是 AppLovin、蓝色光标们在做的事，市场正在爆发。</p>
+      <ul class="clean">
+        <li>定位从 <b>媒介销售 → AI 营销顾问</b>：不只卖广告位，而是卖"AI 驱动的获客增长方案"</li>
+        <li>可承接的能力栈：AI 内容工厂（批量素材）、AI 智能投放、AI 私域/SCRM 运营、AI 数字人直播</li>
+        <li>美业 / 医美 / 本地生活等<b>高客单价、强转化导向、视觉营销重</b>的赛道——非常适合 AI 内容+AI 投放的组合拳，行业经验越深越吃香</li>
+      </ul>
+      <p style="color:var(--ink3);font-size:13px;margin-top:8px">📌 价值：打开收入天花板，为未来独立铺路；可在体制内先试水。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>路径 C：独立创业 —— "垂直行业 AI 营销工作室"（长线，自由度最高）</span><span class="arrow">▼</span></summary>
+    <div class="det-body">
+      <p style="color:var(--ink2)">AI 大幅降低了内容生产和服务交付的成本，<b class="hl">一个懂行业的人 + AI 工具，就能撬动过去需要一个团队才能做的事</b>。对有独立意愿的人来说，这是前所未有的机会窗口。</p>
+      <ul class="clean">
+        <li>切入点：聚焦自己最懂的<b>垂直赛道</b>（如美业/医美/本地生活），做"AI 营销外包/陪跑"</li>
+        <li>AI 杠杆：用 AI 把素材生产、文案、客户诊断的边际成本压到极低，一人可服务多客户</li>
+        <li>启动方式：先用副业/小客户验证模式（MVP），跑通再考虑全职，风险可控</li>
+        <li>与个人财务规划协同：现金流型业务 + 稳健资产配置，互为补充</li>
+      </ul>
+      <p style="color:var(--ink3);font-size:13px;margin-top:8px">📌 价值：最高自由度和上限，但需先在 A/B 阶段攒够客户、方法论和资金缓冲。</p>
+    </div>
+  </details>
+
+  <!-- 节奏 -->
+  <h2 class="sec gold"><span class="num">④</span>建议的推进节奏（务实版）</h2>
+  <div class="timeline">
+    <div class="tl-item"><h4>0–3 个月 · 工具上手期</h4><p style="color:var(--ink2);font-size:13.5px">每天用 AI 工具处理 1 件真实工作（写提案、做素材、分析客户），把豆包/Kimi/即梦/可灵用熟。目标：让 AI 成为肌肉记忆。</p></div>
+    <div class="tl-item"><h4>3–6 个月 · 方法论沉淀期</h4><p style="color:var(--ink2);font-size:13.5px">围绕存量客户提收，沉淀 1 套"AI×行业营销" SOP，在 1–2 个真实客户身上跑出效果数据。对内分享，建立标签。</p></div>
+    <div class="tl-item"><h4>6–12 个月 · 价值放大期</h4><p style="color:var(--ink2);font-size:13.5px">把 SOP 复制到更多客户，量化你的"AI 提效"贡献。同时小范围接触服务商/解决方案视角的机会（路径 B 试水）。</p></div>
+    <div class="tl-item"><h4>12 个月+ · 选择期</h4><p style="color:var(--ink2);font-size:13.5px">根据积累的客户、口碑、现金流，决定是深耕体制内做到行业标杆，还是启动独立工作室 MVP（路径 C）。</p></div>
+  </div>
+
+  <div class="note">🐱 <b>一句心里话：</b>对一个广告/营销人来说，最大的资产从来不是"会不会用 AI"，而是<b>多年攒下的行业理解和客户信任</b>。AI 只是把这份资产，从"1 个人服务有限客户"放大到"1 个人撬动一个赛道"的杠杆。所以别焦虑技术——<b class="hl">把 AI 当员工用，你来当老板</b>。</div>
+</section>
+
+<!-- ============ P4 学习路径+术语 ============ -->
+<section class="page" id="p4">
+  <div class="lead">零基础最怕"不知道从哪开始 + 被术语劝退"。这块给你一条<b>30 天轻量学习路线</b>，加一份<b>高频术语速查表</b>——看新闻卡壳时回来查就行 🐱</div>
+
+  <!-- 30天路线 -->
+  <h2 class="sec"><span class="num">①</span>30 天零基础学习路线（每天 20–30 分钟）</h2>
+  <div class="step"><div class="n">1</div><div class="c"><h4>第 1 周 · 建立全局地图</h4><p style="color:var(--ink2);font-size:14px">只做一件事：把本库"看懂产业链"那章反复看 3 遍，能对着图谱说出"上游卖铲子、中游卖算力、下游做应用"。不求记公司，只求建立框架。</p></div></div>
+  <div class="step"><div class="n">2</div><div class="c"><h4>第 2 周 · 一天一个环节</h4><p style="color:var(--ink2);font-size:14px">每天攻克一个细分赛道（如周一光模块、周二 HBM…），配合你手上对应的那份研报 PDF 速读。看不懂的术语来本页术语表查。</p></div></div>
+  <div class="step"><div class="n">3</div><div class="c"><h4>第 3 周 · 跟新闻对号入座</h4><p style="color:var(--ink2);font-size:14px">每天刷 1–2 条 AI 财经新闻（36氪/华尔街见闻/雪球），强制自己回答"这属于哪一层、利好谁"。把抽象框架变成实战直觉。</p></div></div>
+  <div class="step"><div class="n">4</div><div class="c"><h4>第 4 周 · 工具实操 + 输出</h4><p style="color:var(--ink2);font-size:14px">用 AI 工具做一件真实工作（写份客户的 AI 营销提案）。能"用出来"才算真懂。月底用自己的话给朋友讲一遍 AI 产业链——讲得清就毕业了。</p></div></div>
+
+  <div class="card">
+    <h3 class="h3">📥 推荐信息源（零基础友好）</h3>
+    <span class="pill"><b>看趋势：</b>黄仁勋 GTC 演讲（B站有中字）</span>
+    <span class="pill"><b>读资讯：</b>36氪 / 华尔街见闻 / 晚点LatePost</span>
+    <span class="pill"><b>跟产业：</b>雪球行业话题 / 各券商研报</span>
+    <span class="pill"><b>用工具：</b>豆包 / Kimi / DeepSeek 直接问</span>
+    <span class="pill"><b>本库：</b>当作随时回查的地图 🗺️</span>
+  </div>
+
+  <!-- 术语表 -->
+  <h2 class="sec mid"><span class="num">②</span>高频术语速查表</h2>
+  <div class="sec-desc">看新闻遇到不懂的词，回这里查。已按"出现频率"排序，都是大白话解释。</div>
+
+  <h3 class="h3">🔵 上游 / 硬件类</h3>
+  <div class="tw"><table>
+    <thead><tr><th>术语</th><th>大白话解释</th></tr></thead>
+    <tbody>
+      <tr><td class="name">GPU</td><td>AI 的"大脑+发动机"，专门做大规模并行计算的芯片，训练大模型全靠它</td></tr>
+      <tr><td class="name">HBM</td><td>高带宽存储，GPU 的"贴身记忆体"，焊在 GPU 旁边，占成本 40%</td></tr>
+      <tr><td class="name">光模块</td><td>把电信号翻译成光信号的"翻译插头"，让成千上万张 GPU 高速对话</td></tr>
+      <tr><td class="name">CPO / NPO</td><td>共封装光学，把光引擎直接焊到芯片旁，省一半电，2026 最热概念</td></tr>
+      <tr><td class="name">DSP（光）</td><td>光模块里的"大脑"信号处理芯片，Marvell 事实垄断（注意：和广告 DSP 不是一回事）</td></tr>
+      <tr><td class="name">液冷</td><td>用液体直接给芯片降温，机柜太热风扇吹不动了，现在是刚需</td></tr>
+      <tr><td class="name">PUE</td><td>数据中心能效指标，越接近 1 越省电（浸没式可到 1.04）</td></tr>
+      <tr><td class="name">HVDC / 800V</td><td>高压直流供电，AI 机柜功率太大，要用 800V 减少电力损耗</td></tr>
+      <tr><td class="name">PCB</td><td>印刷电路板，所有芯片的"插座和地基"，机柜越复杂用量越大</td></tr>
+      <tr><td class="name">EUV 光刻机</td><td>造最先进芯片的"超级照相机"，ASML 全球独家，被禁运的就是它</td></tr>
+      <tr><td class="name">刻蚀/薄膜/CMP</td><td>造芯片的几道关键工序，国产设备主要在这些环节做替代</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h3">🟣 中游 / 算力类</h3>
+  <div class="tw"><table>
+    <thead><tr><th>术语</th><th>大白话解释</th></tr></thead>
+    <tbody>
+      <tr><td class="name">算力</td><td>计算能力，AI 时代的"石油"，烧的就是算力</td></tr>
+      <tr><td class="name">CUDA</td><td>英伟达的软件生态护城河，开发者都习惯用它，别家很难抢</td></tr>
+      <tr><td class="name">国产替代</td><td>因被卡脖子，用国产芯片/设备替代进口，A 股最强主题之一</td></tr>
+      <tr><td class="name">机柜 / NVL72</td><td>把几十张 GPU 装进一个柜子组成"算力工厂"，GB200 NVL72 是英伟达旗舰</td></tr>
+      <tr><td class="name">FLOPS</td><td>衡量算力的单位，PFLOPS=每秒千万亿次浮点运算，数字越大越强</td></tr>
+      <tr><td class="name">资本开支(Capex)</td><td>云厂商建数据中心的投入，是判断整条产业链景气度的"晴雨表"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h3">🟢 下游 / 模型应用类</h3>
+  <div class="tw"><table>
+    <thead><tr><th>术语</th><th>大白话解释</th></tr></thead>
+    <tbody>
+      <tr><td class="name">大模型 / LLM</td><td>大语言模型，AI 的"通用大脑"，如 GPT、DeepSeek、豆包</td></tr>
+      <tr><td class="name">多模态</td><td>能同时处理文字、图片、视频、语音的 AI（不只会读字）</td></tr>
+      <tr><td class="name">AI Agent 智能体</td><td>能自己规划+执行任务的 AI 助手，不只是问答，能"动手干活"</td></tr>
+      <tr><td class="name">推理 / 训练</td><td>训练=教 AI 学本事(烧钱)；推理=用学好的 AI 干活(日常调用)</td></tr>
+      <tr><td class="name">Token</td><td>AI 处理文字的最小单位，按 token 计费，可理解为"字数计价"</td></tr>
+      <tr><td class="name">开源 / 闭源</td><td>开源=代码公开免费用(如 DeepSeek/Llama)；闭源=收费(如 GPT)</td></tr>
+      <tr><td class="name">CSP 云厂</td><td>云服务商(AWS/阿里云/腾讯云)，提供算力的"包租公"</td></tr>
+      <tr><td class="name">DSP（广告）</td><td>需求方平台，广告主自动化买量的系统，The Trade Desk 是龙头</td></tr>
+      <tr><td class="name">物理 AI</td><td>AI 走出屏幕操控真实世界=机器人+自动驾驶+具身智能，第三波 AI</td></tr>
+      <tr><td class="name">具身智能</td><td>给 AI 装上身体(机器人)，让它在真实物理世界行动的能力</td></tr>
+      <tr><td class="name">世界模型</td><td>让 AI 先在虚拟世界"练手"理解物理规律，再操控真实物体</td></tr>
+      <tr><td class="name">AI4Science</td><td>用 AI 做科研，主战场是 AI 制药(如 AlphaFold、晶泰科技)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">🎓 <b>毕业标准：</b>当你能不看本页、用自己的话给一个完全不懂的朋友讲清楚"AI 产业链上中下游分别是什么、钱怎么流、我看好哪一层"，你就从零基础正式上手了。到那时这份库就从"教材"变成你的"随身地图" 🐱</div>
+</section>
+</main>
+
+<footer>
+  <div>📚 AI 产业链零基础知识库 · 数据时点 2026/06/21 · 基于《AI 产业链系列报告 2026年5月》20 份研报 + 全景图整理</div>
+  <div style="margin-top:6px;color:var(--ink3)">⚠️ 本内容仅用于学习与认知，不构成任何投资建议。投资有风险，决策请以上市公司最新公告为准并独立判断。</div>
+  <div class="sign">—— 整理：Stella · 丽人行业销售</div>
+</footer>
+
+<script>
+  const tabs=document.querySelectorAll('#tabs button');
+  const pages=document.querySelectorAll('section.page');
+  tabs.forEach(btn=>btn.addEventListener('click',()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    pages.forEach(p=>p.classList.remove('show'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.p).classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
