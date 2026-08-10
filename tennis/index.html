@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>零基础成人女性网球自学训练手册 · 36周</title>
+<title>零基础成人女性网球训练手册 · 教练辅助版 · 36周</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --court:#2D5F3F;--grass:#7CB342;--lime:#C5E063;--ball:#D4E157;
   --clay:#E8F0E3;--ink:#1F2A24;--ink2:#4A5852;--ink3:#8A9690;
   --line:#E5EBE3;--line2:#F0F4EE;--bg:#FAFBF7;--card:#FFFFFF;
-  --accent:#E76F51;--shadow:0 1px 2px rgba(20,30,25,.04),0 4px 12px rgba(20,30,25,.05);
+  --accent:#E76F51;--coach:#E76F51;--self:#2D5F3F;--rally:#C77DB0;--know:#3E7CB1;
+  --shadow:0 1px 2px rgba(20,30,25,.04),0 4px 12px rgba(20,30,25,.05);
   --radius:14px;--radius-sm:8px;
 }
 html{scroll-behavior:smooth}
@@ -24,12 +25,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .hero-inner{position:relative;max-width:1180px;margin:0 auto}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:1.2px;color:rgba(255,255,255,.85);text-transform:uppercase;margin-bottom:18px}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--ball)}
-.hero h1{font-size:42px;font-weight:700;letter-spacing:-.5px;line-height:1.2;margin-bottom:14px;max-width:780px}
-.hero-sub{font-size:17px;color:rgba(255,255,255,.85);max-width:680px;margin-bottom:32px;line-height:1.6}
+.hero h1{font-size:42px;font-weight:700;letter-spacing:-.5px;line-height:1.2;margin-bottom:14px;max-width:820px}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.85);max-width:720px;margin-bottom:32px;line-height:1.6}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px}
 .stat{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:16px 18px}
-.stat-num{font-size:28px;font-weight:700;color:var(--ball);line-height:1;margin-bottom:6px}
+.stat-num{font-size:26px;font-weight:700;color:var(--ball);line-height:1.1;margin-bottom:6px}
 .stat-label{font-size:13px;color:rgba(255,255,255,.8)}
+.hero-signoff{margin-top:26px;font-size:13px;color:rgba(255,255,255,.7)}
 
 .progress-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .progress-inner{max-width:1180px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -63,7 +65,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .section:last-child{margin-bottom:0}
 .section-eyebrow{display:inline-block;font-size:12px;font-weight:600;color:var(--court);background:var(--clay);padding:4px 12px;border-radius:99px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .section-title{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.5px;margin-bottom:8px}
-.section-desc{color:var(--ink2);font-size:15px;margin-bottom:28px;max-width:760px}
+.section-desc{color:var(--ink2);font-size:15px;margin-bottom:28px;max-width:820px}
+
+/* 周节奏图例 */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 0}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 
 .stage{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:28px;scroll-margin-top:80px}
 .stage-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line2)}
@@ -71,22 +78,39 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .stage-meta{font-size:13px;color:var(--ink3)}
 .stage-badge{background:var(--clay);color:var(--court);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
 
+/* 阶段量化指标卡 */
+.kpi-block{background:linear-gradient(135deg,#f3fae6,#eaf4dd);border:1px solid #d8e6b8;border-radius:var(--radius);padding:18px 20px;margin-bottom:24px}
+.kpi-title{font-size:13px;font-weight:700;color:#4a6a12;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.kpi-title::before{content:"🎯";font-size:15px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kpi-item{background:#fff;border:1px solid #e2ecc8;border-radius:var(--radius-sm);padding:10px 12px}
+.kpi-metric{font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.5px;margin-bottom:3px}
+.kpi-value{font-size:14px;color:var(--ink);font-weight:600;line-height:1.4}
+.kpi-value b{color:#4a6a12}
+
 .week{margin-bottom:28px}
 .week:last-child{margin-bottom:0}
-.week-title{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.week-title{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .week-tag{display:inline-block;padding:2px 10px;background:var(--court);color:#fff;border-radius:99px;font-size:12px;font-weight:500}
 
 .lessons{display:grid;gap:14px}
 .lesson{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;transition:all .2s}
 .lesson:hover{box-shadow:var(--shadow);border-color:#d4dccd}
+.lesson.day-coach{border-left:4px solid var(--coach)}
+.lesson.day-self{border-left:4px solid var(--self)}
 .lesson-summary{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
 .lesson-summary::-webkit-details-marker{display:none}
 .lesson-left{flex:1;min-width:0}
 .lesson-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lesson-code{display:inline-block;padding:2px 8px;background:var(--clay);color:var(--court);border-radius:6px;font-size:11px;font-weight:600;font-family:ui-monospace,SF Mono,monospace}
 .lesson-topic{color:var(--ink2);font-size:13px}
 .lesson-arrow{color:var(--ink3);transition:transform .2s;font-size:14px;flex-shrink:0}
 details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
+
+/* 训练日类型标签 */
+.day-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.day-chip.coach{background:#fdeee9;color:var(--coach)}
+.day-chip.self{background:var(--clay);color:var(--self)}
+.day-when{font-size:11px;color:var(--ink3);font-weight:500}
 
 .lesson-body{padding:0 20px 20px;border-top:1px solid var(--line2);background:#fbfcf9}
 .lesson-body-inner{padding-top:18px}
@@ -102,8 +126,8 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 .videos{display:flex;flex-direction:column;gap:6px}
 .video{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;background:#fff;border:1px solid var(--line2);border-radius:var(--radius-sm);font-size:13px}
 .video-icon{flex-shrink:0;width:18px;height:18px;background:#fb6c5c;color:#fff;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:1px}
-.video.platform-youtube .video-icon{background:#ff0000}
-.video.platform-bilibili .video-icon{background:#fb7299}
+.video.platform-yt .video-icon{background:#ff0000}
+.video.platform-bili .video-icon{background:#fb7299}
 .video-text{flex:1;color:var(--ink2)}
 .video-text b{color:var(--ink);font-weight:500}
 
@@ -124,6 +148,23 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 .homework-block .block-label{color:#a55a18}
 .homework-block .block-label::before{background:#a55a18}
 
+/* 对拉提示条 */
+.rally-block{background:linear-gradient(135deg,#fbf1f7,#f6e9f2);border:1px solid #e8cfe0;border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:18px}
+.rally-block .block-label{color:#a4498a}
+.rally-block .block-label::before{background:var(--rally)}
+.rally-block .block-content{color:#7a4a6e}
+
+/* 本周网球知识 */
+.know-block{background:linear-gradient(135deg,#eef5fb,#e6eff8);border:1px solid #c9dcee;border-radius:var(--radius);padding:16px 18px;margin-top:16px}
+.know-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.know-badge{font-size:11px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--know);padding:3px 10px;border-radius:99px}
+.know-topic{font-size:15px;font-weight:600;color:#22485f}
+.know-body{font-size:13.5px;color:#3a5a70;line-height:1.75}
+.know-body b{color:#1c3a4d}
+.know-media{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.know-link{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#2f5b76;background:#fff;border:1px solid #d3e2ef;border-radius:var(--radius-sm);padding:5px 10px}
+.know-link .kico{flex-shrink:0;font-size:13px}
+
 .weektest{background:var(--clay);border:1px dashed var(--grass);border-radius:var(--radius);padding:16px 20px;margin-top:18px}
 .weektest-title{font-size:13px;font-weight:600;color:var(--court);display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .weektest-title::before{content:"📌";font-size:14px}
@@ -133,11 +174,13 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 .resource-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .resource-card.bili{border-top:3px solid #fb7299}
 .resource-card.yt{border-top:3px solid #ff0000}
+.resource-card.coach{border-top:3px solid var(--coach)}
 .resource-card h3{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .channel-name{color:var(--ink)}
 .platform-tag{font-size:10px;padding:2px 8px;border-radius:99px;color:#fff;font-weight:600;letter-spacing:.5px}
 .resource-card.bili .platform-tag{background:#fb7299}
 .resource-card.yt .platform-tag{background:#ff0000}
+.resource-card.coach .platform-tag{background:var(--coach)}
 .resource-card .meta{font-size:12px;color:var(--ink3);margin-bottom:12px}
 .keyword{display:inline-block;padding:3px 9px;background:var(--clay);color:var(--court);border-radius:4px;font-size:12px;font-family:ui-monospace,SF Mono,monospace;margin:2px}
 
@@ -180,9 +223,9 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 
 @media(max-width:720px){
   .hero{padding:36px 20px 56px}
-  .hero h1{font-size:30px}
+  .hero h1{font-size:28px}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:10px}
-  .stat-num{font-size:22px}
+  .stat-num{font-size:20px}
   .container{padding:24px 16px 60px}
   .stage{padding:18px}
   .stage-title{font-size:18px}
@@ -194,15 +237,16 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="brand"><span class="brand-dot"></span>TENNIS · 36-WEEK TRAINING</div>
-    <h1>零基础成人女性<br>网球自学训练手册</h1>
-    <p class="hero-sub">36 周系统化自学路径，从球感到比赛。配套 B 站 + YouTube 视频清单、每周 3 次课表、动作 checklist、达成目标与里程碑。</p>
+    <div class="brand"><span class="brand-dot"></span>TENNIS · 36-WEEK · COACH-ASSISTED</div>
+    <h1>零基础成人女性<br>网球训练手册 · 教练辅助版</h1>
+    <p class="hero-sub">36 周系统化路径。每周<b style="color:var(--ball)">1 节教练课（周六）+ 2 个自学日（周二/周四）</b>：教练负责看动作纠错与喂高质量多球，自学日负责重复固化与里程碑冲刺。含量化达标指标、每周网球知识、对拉时间轴。</p>
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">36</div><div class="stat-label">总周数</div></div>
-      <div class="stat"><div class="stat-num">3×/周</div><div class="stat-label">训练频率</div></div>
-      <div class="stat"><div class="stat-num">90<span style="font-size:14px">min</span></div><div class="stat-label">单次时长</div></div>
+      <div class="stat"><div class="stat-num">1+2</div><div class="stat-label">教练课 + 自学日 / 周</div></div>
+      <div class="stat"><div class="stat-num">≈100<span style="font-size:13px">min</span></div><div class="stat-label">周六核心日时长</div></div>
       <div class="stat"><div class="stat-num">3.0</div><div class="stat-label">业余比赛目标</div></div>
     </div>
+    <div class="hero-signoff">编制：Stella · 丽人行业销售　|　基线数据时点 2026-06-30</div>
   </div>
 </header>
 
@@ -225,13 +269,14 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
   <div class="sidebar-title">目录导航</div>
   <ul class="side-nav">
     <li><a href="#overview"><span class="num">📖</span>训练总览</a></li>
+    <li><a href="#rhythm"><span class="num">🗓</span>周节奏与角色</a></li>
     <li><a href="#resources"><span class="num">📚</span>学习资源</a></li>
     <li><a href="#milestones"><span class="num">🏁</span>里程碑</a></li>
     <li class="stage"><a href="#stage1"><span class="num">1</span>球感与握拍 (W1-3)</a></li>
     <li class="stage"><a href="#stage2"><span class="num">2</span>正手深化 (W4-7)</a></li>
     <li class="stage"><a href="#stage3"><span class="num">3</span>反手 + 发球 (W8-12)</a></li>
     <li class="stage"><a href="#stage4"><span class="num">4</span>发球深化 (W13-16)</a></li>
-    <li class="stage"><a href="#stage5"><span class="num">5</span>战术与移动 (W17-24)</a></li>
+    <li class="stage"><a href="#stage5"><span class="num">5</span>战术·切削·高压 (W17-24)</a></li>
     <li class="stage"><a href="#stage6"><span class="num">6</span>比赛实战 (W25-36)</a></li>
     <li class="stage"><a href="#notices"><span class="num">⚠</span>通用注意事项</a></li>
   </ul>
@@ -241,128 +286,47 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 <section class="section" id="overview">
   <span class="section-eyebrow">OVERVIEW</span>
   <h2 class="section-title">训练总览</h2>
-  <p class="section-desc">数据时点：<b>2026-06-30</b>。每个 90 分钟的标准课由 4 个环节组成：<b>热身 10min → 技术 40min → 实战/对墙/多球 30min → 收操 10min</b>。建议固定周二、周四、周六为训练日，便于形成节奏。</p>
+  <p class="section-desc">基线数据时点：<b>2026-06-30</b>。本版在原自学计划基础上加入<b>一周一次 1 对 1 教练课</b>。总训练日仍为每周 3 天，不增加负担：<b>周六 = 教练课（60min纠错 + 喂多球）＋ 课后趁热固化 40min</b>；<b>周二 / 周四 = 自学日（各 90min）</b>。教练教「对不对」，自学练「熟不熟」。</p>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
     <div style="background:#fff;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm)">
       <div style="font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:1px;margin-bottom:4px">装备前提</div>
-      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">100-110 sq.in 拍面 · 260-285g 拍重 · 网球鞋 · 3-6 个球 · 一面平整墙面或场地</div>
+      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">100-110 sq.in 拍面 · 260-285g拍重 · 网球鞋 · 3-6 个球 · 一面平整墙面或场地</div>
     </div>
     <div style="background:#fff;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm)">
       <div style="font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:1px;margin-bottom:4px">训练哲学</div>
-      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">以对墙 + 多球 + 录视频复盘为三大支柱，慢速多回合、动作可重复优先</div>
+      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">教练纠错 + 对墙 + 多球 + 录视频复盘。慢速多回合、动作可重复优先，质量高于时长</div>
     </div>
     <div style="background:#fff;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm)">
       <div style="font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:1px;margin-bottom:4px">主轴资源</div>
-      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">B 站：莫拉托格鲁 + 波利泰尼 12 集；YouTube：FYB / Intuitive / Top Tennis / Feel Tennis</div>
+      <div style="font-size:13.5px;color:var(--ink2);line-height:1.6">教练现场示范为主；B 站莫拉托格鲁 + 波利泰尼 12 集、YouTube 四大频道为课前预习 / 课后复盘</div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="rhythm">
+  <span class="section-eyebrow">WEEKLY RHYTHM</span>
+  <h2 class="section-title">周节奏与角色分工</h2>
+  <p class="section-desc">一个训练循环以<b>周六教练课为起点</b>：周六学新动作 + 纠上周录像 → 周二 / 周四自学固化并录像 → 下周六带录像回来再纠。6 天内完成「教 → 练 → 录 → 纠」闭环。</p>
+  <div id="rhythmContainer"></div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--coach)"></span>周六 · 教练课（纠错 + 喂多球 + 课后固化）</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--self)"></span>周二 / 周四 · 自学日（固化 + 里程碑冲刺）</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--rally)"></span>合作式对拉（W6 起机动加入）</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--know)"></span>本周网球知识</div>
   </div>
 </section>
 
 <section class="section" id="resources">
   <span class="section-eyebrow">RESOURCES</span>
   <h2 class="section-title">学习资源总目录</h2>
-  <p class="section-desc">先收藏下方的频道与搜索词。本手册以「<b>莫拉托格鲁</b>」+「<b>波利泰尼 12 集</b>」+ YouTube 四大频道为主轴。</p>
-  <h3 style="font-size:14px;font-weight:600;margin:8px 0 12px;color:var(--ink)">📺 B 站频道（中文台本）</h3>
-  <div class="resource-grid">
-    <div class="resource-card bili">
-      <h3><span class="platform-tag">BILI</span><span class="channel-name">冠军教练-莫拉托格鲁</span></h3>
-      <div class="meta">官方账号 · 几乎每节课都引用</div>
-      <div>
-        <span class="keyword">"莫拉托格鲁 握拍"</span>
-        <span class="keyword">"莫拉托格鲁 正手"</span>
-        <span class="keyword">"莫拉托格鲁 反手"</span>
-        <span class="keyword">"莫拉托格鲁 发球"</span>
-        <span class="keyword">"莫拉托格鲁 步伐"</span>
-      </div>
-    </div>
-    <div class="resource-card bili">
-      <h3><span class="platform-tag">BILI</span><span class="channel-name">尼克·波利泰尼网球进阶教程</span></h3>
-      <div class="meta">12 集合集 · BV1Zo4y1F7sg 为反手集</div>
-      <div>
-        <span class="keyword">"波利泰尼 致命正手"</span>
-        <span class="keyword">"波利泰尼 反手"</span>
-        <span class="keyword">"波利泰尼 截击"</span>
-        <span class="keyword">"波利泰尼 发球"</span>
-        <span class="keyword">"波利泰尼 战术"</span>
-      </div>
-    </div>
-    <div class="resource-card bili">
-      <h3><span class="platform-tag">BILI</span><span class="channel-name">西蒙教练 / LeonTV / 松尾友贵</span></h3>
-      <div class="meta">中文台本 · 节奏适合女性</div>
-      <div>
-        <span class="keyword">"西蒙 网球"</span>
-        <span class="keyword">"LeonTV 网球"</span>
-        <span class="keyword">"松尾友贵 网球"</span>
-      </div>
-    </div>
-    <div class="resource-card bili">
-      <h3><span class="platform-tag">BILI</span><span class="channel-name">兜底：孙大圣 / 球技研究所 / 小胖</span></h3>
-      <div class="meta">B 站合集《网球入门课 17 集》《网球进阶 45 集》</div>
-      <div>
-        <span class="keyword">"网球入门课"</span>
-        <span class="keyword">"网球 0基础 八步入门"</span>
-        <span class="keyword">"网球 0基础 入门"</span>
-      </div>
-    </div>
-  </div>
-  <h3 style="font-size:14px;font-weight:600;margin:24px 0 12px;color:var(--ink)">🎬 YouTube 频道（英文）</h3>
-  <div class="resource-grid">
-    <div class="resource-card yt">
-      <h3><span class="platform-tag">YT</span><span class="channel-name">Fuzzy Yellow Balls (FYB)</span></h3>
-      <div class="meta">节奏化教学 · 双反步骤详解</div>
-      <div>
-        <span class="keyword">How to Hit a Forehand</span>
-        <span class="keyword">How to Serve</span>
-        <span class="keyword">Volley Lesson</span>
-        <span class="keyword">Split Step</span>
-      </div>
-    </div>
-    <div class="resource-card yt">
-      <h3><span class="platform-tag">YT</span><span class="channel-name">Intuitive Tennis (Nikola Aracic)</span></h3>
-      <div class="meta">一站式入门课 + Modern 系列</div>
-      <div>
-        <span class="keyword">Beginner Tennis Lesson</span>
-        <span class="keyword">Modern Forehand</span>
-        <span class="keyword">Modern Serve</span>
-        <span class="keyword">Two Handed Backhand</span>
-      </div>
-    </div>
-    <div class="resource-card yt">
-      <h3><span class="platform-tag">YT</span><span class="channel-name">Top Tennis Training (Simon Konov)</span></h3>
-      <div class="meta">初学者完整覆盖 · 比赛战术</div>
-      <div>
-        <span class="keyword">Forehand Beginner</span>
-        <span class="keyword">Two Handed Backhand</span>
-        <span class="keyword">Serve Tutorial</span>
-        <span class="keyword">Match Play Tactics</span>
-      </div>
-    </div>
-    <div class="resource-card yt">
-      <h3><span class="platform-tag">YT</span><span class="channel-name">Feel Tennis Instruction</span></h3>
-      <div class="meta">发球 7 步法 · 460 万+ 播放</div>
-      <div>
-        <span class="keyword">How To Serve in 7 Steps</span>
-        <span class="keyword">Serve Toss Consistency</span>
-        <span class="keyword">Avoid Waiter's Serve</span>
-      </div>
-    </div>
-  </div>
-  <div class="keynotes" style="margin-top:18px">
-    <b>💡 关键说明：</b>"网球孙大圣"等频道公开搜索结果中目录不完整，请到对应 UP 主主页按"动作主题"匹配视频。Essential Tennis 偏 Q&amp;A，请访问其官网 essentialtennis.com 的 "Lessons" 分类页找按动作分类的视频。
-  </div>
+  <p class="section-desc">教练辅助版下，<b>新技术点以教练现场讲解示范为准</b>；下方频道转为课前预习与课后复盘。以「<b>莫拉托格鲁</b>」+「<b>波利泰尼 12 集</b>」+ YouTube 四大频道为主轴。</p>
+  <div id="resourcesContainer"></div>
 </section>
 
 <section class="section" id="milestones">
   <div class="milestone">
-    <h3>🏁 关键达标里程碑</h3>
-    <div class="milestone-grid">
-      <div class="ms-item"><div class="ms-week">W1 末</div><div class="ms-desc">拍面朝上颠球 ≥ 20 下</div></div>
-      <div class="ms-item"><div class="ms-week">W2 末</div><div class="ms-desc">自抛击墙过网 ≥ 80%</div></div>
-      <div class="ms-item"><div class="ms-week">W3 末</div><div class="ms-desc">对墙正手连续 ≥ 10 拍</div></div>
-      <div class="ms-item"><div class="ms-week">W7 末</div><div class="ms-desc">对墙正手 ≥ 30 拍</div></div>
-      <div class="ms-item"><div class="ms-week">W12 末</div><div class="ms-desc">完成 1 局 4 分模拟比赛</div></div>
-      <div class="ms-item"><div class="ms-week">W36 末</div><div class="ms-desc">参加业余 3.0 级别比赛</div></div>
-    </div>
+    <h3>🏁 关键达标里程碑（教练辅助版 · 部分节点提前）</h3>
+    <div class="milestone-grid" id="milestonesGrid"></div>
   </div>
 </section>
 
@@ -376,822 +340,730 @@ details[open] .lesson-arrow{transform:rotate(90deg);color:var(--court)}
 
 <script>
 /* ============================================================
-   网球训练手册 - 数据驱动
-   36 周训练计划的结构化数据
+   网球训练手册 · 教练辅助版 · 数据
+   周节奏：周六教练课 + 周二/周四自学日
+   编制：Stella · 丽人行业销售
    ============================================================ */
 
+/* ---------- 周节奏三卡（角色分工） ---------- */
+const RHYTHM = [
+  { day:'周六', role:'coach', title:'教练课（核心日）', dur:'60 + 40 min',
+    desc:'1对 1 教练课60min：快速热身检查 5 → 动作纠错 20（教练看你打，逐帧纠 1-2 个点）→ 喂多球定型 25（高质量球，量 > 自抛 3 倍）→ 实战/对拉/答疑 10。课后趁热自主固化 40min，只练本节纠正的点。',
+    tips:'把新动作、上周录像的纠正都放在这一天。热身在到场前做足，收操回家做。' },
+  { day:'周二', role:'self', title:'自学日 A · 技术固化', dur:'90 min',
+    desc:'热身 10 → 技术 40（只练周六教练纠正过的点，不自己乱学新动作）→ 对墙/多球 30 → 收操 10。',
+    tips:'目标是把周六「教对的动作」重复到形成肌肉记忆，不引入与教练冲突的新东西。' },
+  { day:'周四', role:'self', title:'自学日 B · 里程碑冲刺', dur:'90 min',
+    desc:'热身 10 → 技术 40（冲刺本周量化指标与周末小测）→ 对墙/对拉 30 → 收操 10。录一段视频，下周六带给教练看。',
+    tips:'形成「练→录→教练看→再纠」的闭环；有同级别朋友时，对拉安排在这一天。' },
+];
+
+/* ---------- 学习资源 ---------- */
+const RESOURCES = {
+  coach: {
+    title:'教练课（现场主轴）',
+    cards: [
+      { cls:'coach', tag:'COACH', name:'1 对 1 私教 · 每周六', meta:'60min 现场纠错 + 喂多球',
+        kw:['握拍/站位纠错','高质量喂多球','发球逐帧看动作','上周录像复盘','阶段达标验收'] },
+    ],
+  },
+  bili: [
+    { name:'冠军教练-莫拉托格鲁', meta:'官方账号 · 课前预习 / 课后复盘', kw:['"莫拉托格鲁 握拍"','"莫拉托格鲁 正手"','"莫拉托格鲁 反手"','"莫拉托格鲁 发球"','"莫拉托格鲁 步伐"'] },
+    { name:'尼克·波利泰尼网球进阶教程', meta:'12 集合集 · BV1Zo4y1F7sg 反手集', kw:['"波利泰尼 致命正手"','"波利泰尼 反手"','"波利泰尼 截击"','"波利泰尼 发球"','"波利泰尼 战术"'] },
+    { name:'西蒙教练 / LeonTV / 松尾友贵', meta:'中文台本 · 节奏适合女性', kw:['"西蒙 网球"','"LeonTV 网球"','"松尾友贵 网球"'] },
+    { name:'兜底：孙大圣 / 球技研究所 / 小胖', meta:'《网球入门课 17 集》《进阶 45 集》', kw:['"网球入门课"','"网球 0基础 八步入门"','"网球 0基础 入门"'] },
+  ],
+  yt: [
+    { name:'Fuzzy Yellow Balls (FYB)', meta:'节奏化教学 · 双反步骤详解', kw:['How to Hit a Forehand','How to Serve','Volley Lesson','Split Step'] },
+    { name:'Intuitive Tennis (Nikola Aracic)', meta:'一站式入门 + Modern 系列', kw:['Beginner Tennis Lesson','Modern Forehand','Modern Serve','Two Handed Backhand'] },
+    { name:'Top Tennis Training (Simon Konov)', meta:'初学者完整覆盖 · 比赛战术', kw:['Forehand Beginner','Two Handed Backhand','Serve Tutorial','Match Play Tactics'] },
+    { name:'Feel Tennis Instruction', meta:'发球 7 步法 · 460 万+ 播放', kw:['How To Serve in 7 Steps','Serve Toss Consistency','Avoid Waiter\'s Serve'] },
+  ],
+};
+
+/* ---------- 里程碑（教练辅助版，部分节点因教练喂球/纠错提前） ---------- */
+const MILESTONES = [
+  { w:'W1 末', d:'拍面朝上颠球 ≥ 20 下' },
+  { w:'W3 末', d:'对墙正手连续 ≥ 12 拍（↑）' },
+  { w:'W6 末', d:'首次合作式对拉 ≥ 5 拍' },
+  { w:'W7 末', d:'对墙正手 ≥ 30 拍' },
+  { w:'W11 末', d:'发球入区 ≥ 40%（提前）' },
+  { w:'W12 末', d:'完成 1 局 4 分模拟比赛' },
+  { w:'W16 末', d:'一发入区 60% / 二发上旋 70%' },
+  { w:'W24 末', d:'能打完整 6 局短盘' },
+  { w:'W36 末', d:'参加业余 3.0 级别比赛' },
+];
+
+/* ============================================================
+   STAGES 1-3（逐周详细）
+   每周含：lessons[]（含day 字段：coach/self）+ rally + knowledge + weektest
+   每阶段含 kpi[]（量化达标指标）
+   ============================================================ */
 const STAGES = [
   {
-    id: 'stage1',
-    num: 1,
-    name: '球感与握拍',
-    weeks: 'W1-3',
-    desc: '共 9 节课 · 主轴：东方式握拍 + 分腿垫步 + 正/反手启蒙',
-    badge: '🎾 启蒙期',
-    color: '#2D5F3F',
-    weeks_data: [
-      {
-        tag: 'W1',
-        title: '认识球拍、球感、东方式握拍',
-        lessons: [
-          {
-            code: '1-1',
-            topic: '握拍与球感启蒙',
-            videos: [
-              {p:'yt', t:'Intuitive Tennis: "Beginner Tennis Lesson | Forehand, Backhand & Serve"（0:00–7:00 握拍部分）'},
-              {p:'bili', t:'B 站 冠军教练-莫拉托格鲁：搜"莫拉托格鲁 握拍"或《5 Essential Tips For Your Forehand》前 2 分钟'},
-              {p:'bili', t:'B 站搜"网球入门课 02 正手握拍"'},
-            ],
-            content: '热身 10min（原地慢跑 3min + 颈/肩/腕/腰/膝/踝绕环各 15 次 + 弓步走 20 步×2 组）→ 技术 40min（东方式握拍认知 10min + 颠球 15min + 自抛自接 15min）→ 实战 30min（站离墙 3 米，原地东方式握拍轻抛后向墙挥拍击球 50 次）→ 收操 10min',
-            points: [
-              '东方式握拍（食指根关节对第 3 棱）',
-              '准备姿势（双脚略宽于肩、屈膝、重心前倾）',
-              '拍面朝上颠球',
-              '拍面朝下拍地颠球',
-              '自抛自接（拍面"接住"球）',
-            ],
-            volume: '颠球累计 200 下；自抛自接 80 次；对墙轻击 50 次',
-            goal: '拍面朝上连续颠球 ≥ 15 下；自抛自接成功率 ≥ 60%',
-            homework: '晚上徒手东方式握拍-放下-再握重复 50 次；颠球家用 5 分钟',
-          },
-          {
-            code: '1-2',
-            topic: '分腿垫步 + 拍面控制',
-            videos: [
-              {p:'yt', t:'Fuzzy Yellow Balls "Footwork - Split Step Tutorial"'},
-              {p:'bili', t:'B 站搜"莫拉托格鲁 步伐与定位"（《Footwork and positioning on a tennis court》）'},
-            ],
-            content: '热身 10min（跳绳 3min + 侧滑步×20m×3 + 高抬腿×30s×2）→ 技术 40min（分腿垫步原地练习 15min + 颠球升级 20min：左右拍面交替目标连续 10 下 + 球感 5min 地面拍球低位连续 30 下）→ 多球 30min（站离墙 2 米正手拍面平推球，连续 30 次）→ 收操 10min',
-            points: [
-              '分腿垫步落地屈膝 + 前脚掌着地',
-              '交替颠球手腕固定',
-              '推墙拍面不抖',
-              '腿后侧 + 髋部"4 字"拉伸',
-            ],
-            volume: '分腿垫步 60 次；颠球累计 200 下；推墙连续 30 次×3 组',
-            goal: '交替颠球 ≥ 10 下；推墙稳定连续 30 次',
-            homework: '客厅徒手分腿垫步 30 次×3 组',
-          },
-          {
-            code: '1-3',
-            topic: '原地正手挥拍轨迹',
-            videos: [
-              {p:'yt', t:'Top Tennis Training: "Tennis Forehand Beginner Lesson"'},
-              {p:'yt', t:'Intuitive Tennis: "Beginner Tennis Lesson" 0:00–7:09 正手部分'},
-              {p:'bili', t:'B 站搜"波利泰尼 致命正手"（第 01 集前 15 分钟）'},
-            ],
-            content: '热身 10min（跳绳 + 动态拉伸）→ 技术 40min（徒手挥拍 20min：侧身→引拍→低到高→收拍至左肩 + 持拍慢速空挥 20min：每分钟 15 次节奏）→ 对墙 30min（离墙 3 米自抛球，正手击向墙面 50 球）→ 收操 10min',
-            points: [
-              '转体',
-              '左手指球',
-              '低拉拍头',
-              '向上收拍至左肩',
-              '击球点身前',
-            ],
-            volume: '徒手挥拍 100 次；持拍空挥 100 次；自抛击墙 50 球',
-            goal: '自抛击中墙面占比 ≥ 60%；收拍位置稳定在左肩',
-            homework: '徒手挥拍 100 次（手机录像，对照视频自查）',
-          },
-        ],
-        weektest: [
-          '颠球（拍面朝上）连续 ≥ 20 下',
-          '拍面朝下拍地颠球 ≥ 20 下',
-          '自抛击中墙面 5/10（≥ 50%）',
-          '录 1 段 15 秒持拍空挥视频，与莫拉托格鲁《5 Essential Tips》对比',
-        ],
-      },
-      {
-        tag: 'W2',
-        title: '正手"小弧线"上墙',
-        lessons: [
-          {
-            code: '2-1',
-            topic: '正手节奏与击球点',
-            videos: [
-              {p:'yt', t:'FYB "How to Hit a Forehand - Step 1: Grip and Setup"'},
-              {p:'bili', t:'莫拉托格鲁《解密正手击球》（B 站，2023-07-31）'},
-            ],
-            content: '热身 10min（同前 + 弓步转体×10）→ 技术 40min（慢速喂球自抛后击 10min×4 组 + 引拍时间训练：球落地前完成引拍）→ 对墙 30min（连续对墙正手击球，目标单回合连续 3 拍）→ 收操 10min',
-            points: [
-              '左手指球',
-              '击球点在右脚前方一拍距离',
-              '向上摩擦',
-              '收拍左肩',
-              '保持东方式握拍',
-            ],
-            volume: '自抛击墙 80 球；连续对墙累计 100 拍',
-            goal: '连续对墙正手 ≥ 3 拍/回合 达成 5 次',
-            homework: '徒手挥拍 150 次',
-          },
-          {
-            code: '2-2',
-            topic: '定点喂球',
-            videos: [
-              {p:'yt', t:'Essential Tennis "Beginner Forehand Drill"'},
-              {p:'bili', t:'B 站搜"网球 0基础 八步入门法 正手"'},
-            ],
-            content: '热身 10min → 技术 40min（低位喂球：地滚→自挑→击 20min；高位喂球：腰高自抛 20min）→ 多球 30min（每组 10 球×6 组）→ 收操 10min',
-            points: [
-              '分腿垫步先于击球',
-              '侧身',
-              '低拉拍',
-              '向上摩擦',
-              '随挥到左肩',
-            ],
-            volume: '60 球击球',
-            goal: '60 球过网入合理区域 ≥ 30 球',
-            homework: '录像 1 段挥拍 + 与《转肩动作—颠覆性的正手击球技巧》对照写出 3 条差距',
-          },
-          {
-            code: '2-3',
-            topic: '脚步预备 + 正手发力链',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《提升网球正手水平的 5 个步骤》'},
-              {p:'yt', t:'Top Tennis Training "How to Generate Effortless Power on Forehand"'},
-            ],
-            content: '热身 10min + 跳绳 3min → 技术 40min（原地踏步喂球 + 后侧步上步喂球 + 交替正手×30 球）→ 对墙 30min（连续对墙正手，目标连续 5 拍）→ 收操 10min',
-            points: [
-              '动力链（腿→髋→肩→臂→腕）',
-              '拍面与地面 ≈ 90°',
-              '不抡大臂',
-            ],
-            volume: '100 球击打',
-            goal: '对墙正手单回合 ≥ 5 拍',
-            homework: '徒手挥拍 200 次',
-          },
-        ],
-        weektest: [
-          '自抛击墙过网线 80% 以上',
-          '对墙连续正手 ≥ 5 拍 达成 3 次',
-          '录像和莫拉托格鲁正手对照，列出 ≥ 3 条改进点',
-        ],
-      },
-      {
-        tag: 'W3',
-        title: '正手稳定性 + 反手起步',
-        lessons: [
-          {
-            code: '3-1',
-            topic: '连续对墙 10 拍',
-            videos: [
-              {p:'yt', t:'Intuitive Tennis "How to Practice Tennis on a Wall"'},
-              {p:'bili', t:'莫拉托格鲁《莫式"篮筐弧线法"根治正手飘忽症》'},
-            ],
-            content: '热身 10min → 技术 40min（连续对墙正手；逐步把目标从 5 拍→10 拍）→ 对墙 30min（累计连续对墙正手 200 拍）→ 收操 10min',
-            points: [
-              '分腿垫步',
-              '固定击球节奏',
-              '拍面始终前压',
-            ],
-            volume: '200 拍',
-            goal: '对墙正手单回合 ≥ 10 拍 达成 3 次',
-            homework: '观看波利泰尼第 01 集《致命正手》全集，做笔记 5 条',
-          },
-          {
-            code: '3-2',
-            topic: '双手反手认知',
-            videos: [
-              {p:'bili', t:'波利泰尼《网球进阶教程 02 反手》（BV1Zo4y1F7sg，前 30 分钟）'},
-              {p:'bili', t:'莫拉托格鲁《7 步 网球双反 流畅 暴力》'},
-              {p:'yt', t:'Top Tennis Training "Two Handed Backhand for Beginners"'},
-            ],
-            content: '热身 10min → 技术 40min（双手握拍：右手东方反手 + 左手东方正手叠握 + 徒手反手挥拍 50 次 + 持拍空挥 50 次）→ 对墙 30min（自抛反手轻击墙 40 球）→ 收操 10min',
-            points: [
-              '左手"主导手"',
-              '转肩使右肩对网',
-              '低拉拍',
-              '向左上随挥到右肩',
-              '双手不分开',
-            ],
-            volume: '徒手 50 + 持拍 50 + 击墙 40',
-            goal: '自抛反手击中墙面 ≥ 50%',
-            homework: '徒手反手挥拍 100 次',
-          },
-          {
-            code: '3-3',
-            topic: '正反手交替练习',
-            videos: [
-              {p:'yt', t:'Intuitive Tennis "Beginner Tennis Lesson"（7:09–11:30 反手段）'},
-              {p:'bili', t:'B 站搜"网球入门课 06 单手反手抽球"或"双手反手"'},
-            ],
-            content: '热身 10min → 技术 40min（左/右交替自抛击墙各 30 球）→ 对墙 30min（随机对墙击球 50 拍，来什么球打什么手）→ 收操 10min',
-            points: [
-              '判断右侧或左侧',
-              '侧身',
-              '引拍',
-              '低到高',
-              '随挥',
-            ],
-            volume: '60 球 + 50 拍',
-            goal: '交替击中墙面 ≥ 40/60 球',
-            homework: '徒手正反手交替各 100 次',
-          },
-        ],
-        weektest: [
-          '对墙正手连续 ≥ 10 拍 达成 3 次',
-          '自抛反手击墙成功率 ≥ 70%',
-          '颠球升级：拍面朝上 ≥ 40 下；交替面 ≥ 20 下',
-        ],
-      },
+    id:'stage1', num:1, name:'球感与握拍', weeks:'W1-3',
+    desc:'主轴：东方式握拍 + 分腿垫步 + 正/反手启蒙。教练首周就把握拍与准备姿势「一次教对」，避免自学练歪。',
+    badge:'🎾 启蒙期',
+    kpi:[
+      { m:'颠球（拍面朝上）', v:'连续 ≥<b>20</b> 下' },
+      { m:'对墙正手', v:'连续 ≥ <b>12</b> 拍 · 达成 3 次' },
+      { m:'自抛击墙过网', v:'成功率 ≥ <b>80%</b>' },
+      { m:'反手自抛击墙', v:'命中率 ≥ <b>70%</b>' },
+      { m:'握拍/ 准备姿势', v:'教练验收 <b>「定型」</b>' },
     ],
-  },
-  {
-    id: 'stage2',
-    num: 2,
-    name: '正手深化',
-    weeks: 'W4-7',
-    desc: '共 12 节课 · 主轴：上旋、深度控制、节奏、对墙长回合',
-    badge: '🎯 深化期',
-    color: '#3D7449',
-    weeks_data: [
+    weeks_data:[
       {
-        tag: 'W4',
-        title: '正手上旋启蒙',
-        lessons: [
-          {
-            code: '4-1',
-            topic: '低到高摩擦',
-            videos: [
-              {p:'yt', t:'Intuitive Tennis "Modern Forehand Topspin Tutorial"'},
-              {p:'bili', t:'莫拉托格鲁《更多上旋》'},
+        tag:'W1', title:'认识球拍、球感、东方式握拍',
+        lessons:[
+          { day:'coach', when:'周六', code:'W1·教练', topic:'握拍 + 准备姿势 + 球感（现场定型）',
+            videos:[
+              {p:'coach', t:'教练现场：东方式握拍（食指根关节对第3 棱）逐一手把手纠正 + 准备姿势定型'},
+              {p:'yt', t:'课前预习 Intuitive Tennis "Beginner Tennis Lesson"（0:00–7:00 握拍段）'},
+              {p:'bili', t:'课前预习 莫拉托格鲁《5 Essential Tips For Your Forehand》前 2 分钟'},
             ],
-            content: '自抛 60 球（前 30 慢、后 30 加速）+ 对墙 100 拍要求弹起 ≥ 腰高',
-            points: ['拍面略闭', '刷球后侧', '收拍向上', '握拍 4/10 力度'],
-            volume: '60 球 + 100 拍',
-            goal: '对墙球弹起 ≥ 腰高占比 ≥ 60%',
-            homework: '徒手刷球动作 100 次',
-          },
-          {
-            code: '4-2',
-            topic: '脚步移动击正手',
-            videos: [
-              {p:'yt', t:'FYB "Forehand Footwork: Open vs Closed Stance"'},
+            content:'热身5min（到场前已做足）→ 纠错20min（握拍/准备姿势逐帧纠）→ 喂多球25min（教练低位喂球，颠球升级+接球手感）→ 答疑10min。课后固化40min：颠球+自抛自接。',
+            points:['东方式握拍（食指根对第 3 棱）','准备姿势（双脚略宽于肩、屈膝、重心前倾）','拍面朝上颠球','拍面朝下拍地颠球','自抛自接'],
+            volume:'教练课颠球 150 下；课后固化颠球 200 下 + 自抛自接 80 次',
+            goal:'握拍与准备姿势获教练「定型」确认；拍面朝上连续颠球 ≥ 20 下',
+            homework:'晚上徒手东方式握拍-放下-再握 50 次；颠球 5 分钟' },
+          { day:'self', when:'周二', code:'W1·自学A', topic:'分腿垫步 + 拍面控制',
+            videos:[
+              {p:'yt', t:'FYB "Footwork - Split Step Tutorial"'},
               {p:'bili', t:'莫拉托格鲁《步伐与定位》'},
             ],
-            content: '教练/球友抛球到左右两侧 2 米内，移动击球 60 球',
-            points: ['分腿垫步起步', '最后调整步', '关闭式或开放式站位', '回位'],
-            volume: '60 球',
-            goal: '60 球击中目标区 ≥ 35',
-            homework: '跳绳 5min×3 天 + 徒手分腿垫步 100 次',
-          },
-          {
-            code: '4-3',
-            topic: '正手长台对墙 10 秒挑战',
-            videos: [
-              {p:'yt', t:'Essential Tennis "Wall Practice Drills"'},
-              {p:'bili', t:'莫拉托格鲁《正手球，怎么打才精准》'},
+            content:'热身10→ 技术40（分腿垫步原地15 + 颠球升级20：左右拍面交替连续10下 + 地面拍球低位连续30下）→ 多球30（离墙2米正手平推球连续30次）→ 收操10。',
+            points:['分腿垫步落地屈膝 + 前脚掌着地','交替颠球手腕固定','推墙拍面不抖'],
+            volume:'分腿垫步 60 次；颠球累计 200 下；推墙连续 30 次×3 组',
+            goal:'交替颠球 ≥ 10 下；推墙稳定连续 30 次',
+            homework:'客厅徒手分腿垫步 30 次×3 组' },
+          { day:'self', when:'周四', code:'W1·自学B', topic:'原地正手挥拍轨迹（按教练纠的点练）',
+            videos:[
+              {p:'yt', t:'Top Tennis Training "Tennis Forehand Beginner Lesson"'},
+              {p:'bili', t:'波利泰尼《致命正手》第 01 集前 15 分钟'},
             ],
-            content: '累计对墙 300 拍，每组目标 30 秒不停',
-            points: ['节奏稳定优先', '保持单一握拍、单一站位'],
-            volume: '300 拍',
-            goal: '对墙正手 ≥ 15 拍 达成 3 次',
-            homework: '录 15 秒挥拍视频对照《转肩动作》',
-          },
+            content:'热身10 → 技术40（徒手挥拍20：侧身→引拍→低到高→收拍至左肩 + 持拍慢速空挥20，每分钟15次节奏）→ 对墙30（离墙3米自抛正手击墙50球）→ 收操10。录15秒空挥视频存档。',
+            points:['转体','左手指球','低拉拍头','向上收拍至左肩','击球点身前'],
+            volume:'徒手挥拍 100 次；持拍空挥 100 次；自抛击墙 50 球',
+            goal:'自抛击中墙面 ≥ 60%；收拍稳定在左肩',
+            homework:'徒手挥拍 100 次（录像自查），下周六带给教练' },
         ],
-        weektest: [
-          '对墙正手 ≥ 15 拍 达成 3 次',
-          '自抛上旋弹起 ≥ 腰高 70%',
-          '移动击球过网率 ≥ 60%',
-        ],
+        knowledge:{ topic:'网球场地与基本分区', badge:'知识 W1',
+          body:'认识球场：<b>底线、发球线、中线、单/双打边线</b>，以及球网高度（中点 0.914m）。理解「<b>发球区（service box）</b>」在哪——你的发球必须落在斜对角发球区内。先建立空间概念，后面练发球才知道「往哪打」。',
+          media:[{i:'📺',t:'B站搜「网球 场地 尺寸 讲解」'},{i:'🎬',t:'YouTube "tennis court dimensions explained"'}] },
+        weektest:['颠球（拍面朝上）连续 ≥ 20 下','拍面朝下拍地颠球 ≥ 20 下','自抛击中墙面 ≥ 60%','录15 秒空挥视频，下周六交教练'],
       },
       {
-        tag: 'W5',
-        title: '正手与底线节奏',
-        lessons: [
-          {
-            code: '5-1',
-            topic: '固定喂球节奏化',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《Full forehand lesson》'},
-              {p:'yt', t:'FYB "Forehand Rhythm Drill"'},
+        tag:'W2', title:'正手「小弧线」上墙',
+        lessons:[
+          { day:'coach', when:'周六', code:'W2·教练', topic:'正手击球点 + 发力链（喂多球定型）',
+            videos:[
+              {p:'coach', t:'教练现场：喂中速球，纠正击球点位置（右脚前一拍距离）与「不抡大臂」'},
+              {p:'bili', t:'课前预习 莫拉托格鲁《解密正手击球》'},
             ],
-            content: '节拍器口令"1-2-3"喂球 30 球×2 组 + 随机喂球 50 球',
-            points: ['节拍器口令', '随机喂球'],
-            volume: '110 球',
-            goal: '节奏均匀回球 ≥ 70/110 球',
-            homework: '徒手挥拍 200 次',
-          },
-          {
-            code: '5-2',
-            topic: '正手深度控制',
-            videos: [
-              {p:'yt', t:'Essential Tennis "Hit Deep with Topspin"'},
-              {p:'bili', t:'莫拉托格鲁《提高击球的稳定性》'},
-            ],
-            content: '底线喂球 60 球，要求过对方发球线',
-            points: ['底线深度', '过发球线'],
-            volume: '60 球',
-            goal: '60 球落入对方半场后区 ≥ 30 球',
-            homework: '徒手 200 次 + 看波利泰尼第 01 集二刷',
-          },
-          {
-            code: '5-3',
-            topic: '正手 + 简易回位',
-            videos: [
-              {p:'yt', t:'Top Tennis Training "Recovery Footwork"'},
-              {p:'bili', t:'莫拉托格鲁《正手击球》'},
-            ],
-            content: '每击一球后回到中点，60 球',
-            points: ['每球回中点'],
-            volume: '60 球',
-            goal: '每球后回中点完成率 ≥ 80%',
-            homework: '跳绳每天 5min',
-          },
+            content:'纠错20（看上周空挥视频 + 现场击球）→ 喂多球25（定点喂球60+，建立稳定击球点）→ 实战10。课后固化40：对墙连续正手。',
+            points:['击球点在右脚前方一拍距离','向上摩擦','收拍左肩','动力链 腿→髋→肩→臂→腕','不抡大臂'],
+            volume:'教练喂球 60+；课后对墙 150拍',
+            goal:'教练确认击球点稳定；对墙正手单回合 ≥ 5 拍',
+            homework:'徒手挥拍 150 次' },
+          { day:'self', when:'周二', code:'W2·自学A', topic:'定点喂球（自抛）+ 节奏',
+            videos:[{p:'yt', t:'FYB "How to Hit a Forehand - Grip & Setup"'},{p:'bili', t:'B站搜「网球 0基础 八步入门法 正手」'}],
+            content:'热身10 → 技术40（低位喂球:地滚→自挑→击20 + 高位腰高自抛20）→ 多球30（每组10球×6组）→ 收操10。',
+            points:['分腿垫步先于击球','侧身','低拉拍','向上摩擦'],
+            volume:'自抛击球 60 球',
+            goal:'60 球过网入合理区域 ≥ 30 球',
+            homework:'录一段挥拍与教练本周纠的点对照，列3 条差距' },
+          { day:'self', when:'周四', code:'W2·自学B', topic:'连续对墙正手（冲 5 拍）',
+            videos:[{p:'yt', t:'Intuitive Tennis "How to Practice Tennis on a Wall"'}],
+            content:'热身10 → 技术40（连续对墙正手，目标单回合5拍）→ 对墙30（累计150拍）→ 收操10。',
+            points:['固定击球节奏','拍面始终前压','分腿垫步'],
+            volume:'累计 200 拍',
+            goal:'对墙正手 ≥ 5 拍达成 3 次',
+            homework:'徒手挥拍 200 次' },
         ],
-        weektest: [
-          '移动击球过网 + 落区 ≥ 60%',
-          '录正手挥拍视频与第 1 周对比写 3 条进步',
-        ],
+        knowledge:{ topic:'网球计分规则（一）：分与局', badge:'知识 W2',
+          body:'一局内比分：<b>0(Love) → 15 → 30 → 40 → 胜局</b>。40平叫「<b>Deuce（平分）</b>」，此后需<b>连赢 2 分</b>才能拿下这一局（占先 Advantage → 再得 1 分胜）。先搞懂「一局怎么赢」，你和朋友对拉才能顺手计分。',
+          media:[{i:'📺',t:'B站搜「网球计分规则 讲解」'},{i:'🎬',t:'YouTube "tennis scoring explained for beginners"'}] },
+        weektest:['自抛击墙过网 ≥ 80%','对墙连续正手 ≥ 5 拍 达成 3 次','能口述一局的完整计分（含Deuce）'],
       },
       {
-        tag: 'W6',
-        title: '正手实战上墙长回合 + 对打初体验',
-        lessons: [
-          {
-            code: '6-1',
-            topic: '长回合对墙',
-            videos: [{p:'yt', t:'Intuitive Tennis "Wall Tennis Drills"'}],
-            content: '累计 400 拍 / 达成 ≥ 25 拍 达成 3 次',
-            points: ['长回合对墙'],
-            volume: '400 拍',
-            goal: '对墙 ≥ 25 拍 达成 3 次',
-            homework: '录像 1 段对墙视频',
-          },
-          {
-            code: '6-2',
-            topic: '与球友/教练慢速对拉',
-            videos: [{p:'yt', t:'FYB "Cooperative Rallying Drill"'}],
-            content: '正手对正手慢速对拉',
-            points: ['正手对拉'],
-            volume: '对拉 30 球',
-            goal: '连续 ≥ 5 拍 达成 3 次',
-            homework: '约球友下次对拉',
-          },
-          {
-            code: '6-3',
-            topic: '正手稳定性测试',
-            videos: [{p:'bili', t:'莫拉托格鲁《你能感受到力量和旋转的区别吗》'}],
-            content: '60 球喂球 + 录像复盘 + 对墙 300 拍',
-            points: ['稳定性测试', '力量 vs 旋转'],
-            volume: '60 球 + 300 拍',
-            goal: '60 球过网率 ≥ 75%',
-            homework: '复盘视频',
-          },
-        ],
-        weektest: [
-          '对墙正手 ≥ 25 拍',
-          '与人对拉 ≥ 5 拍',
-          '60 球喂球过网 + 入区 ≥ 45 球',
-        ],
-      },
-      {
-        tag: 'W7',
-        title: '正手集成 + 反手过渡周',
-        lessons: [
-          {
-            code: '7-1',
-            topic: '正手综合复习',
-            videos: [{p:'bili', t:'莫拉托格鲁《Ultimate Forehand Lesson》'}],
-            content: '对墙 400 拍 + 喂球 60 球',
-            points: ['综合复习'],
-            volume: '400 拍 + 60 球',
-            goal: '对墙 ≥ 30 拍；喂球落区 ≥ 40 球',
-            homework: '总结前 6 周正手笔记',
-          },
-          {
-            code: '7-2',
-            topic: '双手反手徒手 + 持拍空挥',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《双手前移》'},
-              {p:'yt', t:'Top Tennis Training "Two Handed Backhand"'},
+        tag:'W3', title:'正手稳定性 + 反手起步',
+        lessons:[
+          { day:'coach', when:'周六', code:'W3·教练', topic:'反手启蒙（双手）+ 正手稳定性验收',
+            videos:[
+              {p:'coach', t:'教练现场：双手反手握法（右手东方反手 + 左手东方正手叠握）手把手示范 + 喂反手多球'},
+              {p:'bili', t:'课前预习 波利泰尼《反手》(BV1Zo4y1F7sg) 前 30 分钟'},
             ],
-            content: '徒手 100 + 持拍空挥 100 + 自抛击墙 60',
-            points: ['双手反手', '空挥'],
-            volume: '徒手 100 + 持拍 100 + 击墙 60',
-            goal: '自抛反手击墙 ≥ 40/60',
-            homework: '徒手反手挥拍 100 次',
-          },
-          {
-            code: '7-3',
-            topic: '反手对墙启动',
-            videos: [
-              {p:'bili', t:'波利泰尼《反手》全集'},
-              {p:'yt', t:'Intuitive Tennis "Two Handed Backhand Tutorial"'},
-            ],
-            content: '反手对墙累计 100 拍',
-            points: ['反手对墙'],
-            volume: '100 拍',
-            goal: '连续反手对墙 ≥ 3 拍 达成 3 次',
-            homework: '总结反手 5 条要点',
-          },
+            content:'纠错20（反手握法+转肩）→ 喂多球25（反手自抛/低位喂球）→ 正手稳定性验收10。课后固化40：反手对墙 + 正反交替。',
+            points:['左手「主导手」','转肩使右肩对网','低拉拍','向左上随挥到右肩','双手不分开'],
+            volume:'教练喂反手 60+；课后反手击墙 60 + 交替 100 拍',
+            goal:'教练确认反手握法正确；对墙正手 ≥ 12 拍',
+            homework:'徒手反手挥拍 100 次' },
+          { day:'self', when:'周二', code:'W3·自学A', topic:'正手连续对墙冲 12 拍',
+            videos:[{p:'bili', t:'莫拉托格鲁《篮筐弧线法·根治正手飘忽》'}],
+            content:'热身10 → 技术40（连续对墙正手，目标 5→12 拍）→ 对墙30（累计200拍）→ 收操10。',
+            points:['分腿垫步','固定节奏','拍面前压'],
+            volume:'200 拍',
+            goal:'对墙正手单回合 ≥ 12 拍 达成 3 次',
+            homework:'看波利泰尼第01 集全集，记 5 条笔记' },
+          { day:'self', when:'周四', code:'W3·自学B', topic:'正反手交替 + 反手固化',
+            videos:[{p:'yt', t:'Intuitive Tennis "Beginner Lesson"（7:09–11:30 反手段）'}],
+            content:'热身10 → 技术40（左右交替自抛击墙各30球）→ 对墙30（随机对墙50拍，来什么打什么手）→ 收操10。录反手视频。',
+            points:['判断左右侧','侧身引拍','低到高随挥'],
+            volume:'60 球 + 50 拍',
+            goal:'交替击中墙面 ≥ 40/60；反手自抛击墙 ≥ 70%',
+            homework:'徒手正反手交替各100 次，录像下周六交教练' },
         ],
-        weektest: [
-          '正手 ≥ 30 拍',
-          '反手 ≥ 3 拍',
-          '录像自评',
-        ],
+        knowledge:{ topic:'网球计分规则（二）：盘与抢七', badge:'知识 W3',
+          body:'赢 <b>6 局</b>且领先对手 2 局赢下一盘；<b>6-6</b> 时打「<b>抢七（Tie-break）</b>」——先到 7 分且领先 2 分者胜。一场比赛通常<b>三盘两胜</b>。你的目标赛 3.0 多为「短盘（抢十 / 4 局制）」，规则更轻，先理解框架即可。',
+          media:[{i:'📺',t:'B站搜「网球 抢七 规则」'},{i:'🎬',t:'YouTube "tennis tiebreak rules"'}] },
+        weektest:['对墙正手连续 ≥ 12 拍 达成 3 次','自抛反手击墙 ≥ 70%','颠球升级：拍面朝上 ≥ 40 下','能说清一盘 / 抢七怎么赢'],
       },
     ],
   },
   {
-    id: 'stage3',
-    num: 3,
-    name: '反手 + 发球',
-    weeks: 'W8-12',
-    desc: '共 15 节课 · 主轴：双手反手节奏、发球启蒙、截击、综合实战',
-    badge: '🚀 拓展期',
-    color: '#4A8A52',
-    weeks_data: [
+    id:'stage2', num:2, name:'正手深化', weeks:'W4-7',
+    desc:'主轴：上旋、深度控制、节奏、对墙长回合。W6 首次引入「合作式对拉」。',
+    badge:'🎯 深化期',
+    kpi:[
+      { m:'对墙正手（长回合）', v:'连续 ≥ <b>30</b> 拍 · 达成 3 次' },
+      { m:'上旋弹起', v:'≥ 腰高占比 ≥ <b>70%</b>' },
+      { m:'正手深度', v:'落入后区 ≥ <b>50%</b>' },
+      { m:'移动击球过网', v:'≥ <b>65%</b>' },
+      { m:'首次合作式对拉', v:'连续 ≥ <b>5</b> 拍（W6）' },
+    ],
+    weeks_data:[
       {
-        tag: 'W8',
-        title: '反手稳定上墙',
-        lessons: [
-          {
-            code: '8-1',
-            topic: '双手反手节奏',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《7 步 网球双反 流畅 暴力》'},
-              {p:'yt', t:'FYB "Two-Handed Backhand Step by Step"'},
-            ],
-            content: '自抛击墙 80 球',
-            points: ['双手反手节奏'],
-            volume: '80 球',
-            goal: '≥ 50/80 落墙过腰高',
-            homework: '徒手反手 100 次',
-          },
-          {
-            code: '8-2',
-            topic: '反手低位摩擦',
-            videos: [
-              {p:'yt', t:'Intuitive Tennis "Two Handed Backhand Topspin"'},
-              {p:'bili', t:'莫拉托格鲁《反派加旋转》'},
-            ],
-            content: '自抛 60 球 + 对墙 100 拍',
-            points: ['低位摩擦', '上旋'],
-            volume: '60 球 + 100 拍',
-            goal: '对墙反手连续 ≥ 5 拍 达成 3 次',
-            homework: '看 FYB 双反步骤二刷',
-          },
-          {
-            code: '8-3',
-            topic: '正反手交替对墙',
-            videos: [{p:'yt', t:'Essential Tennis "Wall Drill: Forehand to Backhand"'}],
-            content: '累计 300 拍',
-            points: ['交替击球', '脚步转换'],
-            volume: '300 拍',
-            goal: '交替对墙连续 ≥ 6 拍',
-            homework: '练反应 5min',
-          },
+        tag:'W4', title:'正手上旋启蒙',
+        lessons:[
+          { day:'coach', when:'周六', code:'W4·教练', topic:'上旋「低到高刷球」（喂多球定型）',
+            videos:[{p:'coach', t:'教练现场：喂中高球，手把手纠「拍面略闭 + 刷球后侧」，防止翻腕'},{p:'yt', t:'课前 Intuitive Tennis "Modern Forehand Topspin"'}],
+            content:'纠错20（上旋轨迹）→ 喂多球25（上旋专项，前慢后加速）→ 实战10。课后固化40：对墙100拍要求弹起过腰高。',
+            points:['拍面略闭','刷球后侧','收拍向上','握拍4/10 力度'],
+            volume:'教练喂 60+；课后对墙 100 拍',
+            goal:'教练确认刷球动作；对墙弹起 ≥ 腰高占比 ≥ 60%',
+            homework:'徒手刷球动作 100 次' },
+          { day:'self', when:'周二', code:'W4·自学A', topic:'脚步移动击正手',
+            videos:[{p:'yt', t:'FYB "Forehand Footwork: Open vs Closed Stance"'}],
+            content:'热身10 → 技术40（自抛到左右两侧2米内移动击球）→ 多球30 → 收操10。',
+            points:['分腿垫步起步','最后调整步','开放/关闭式站位','回位'],
+            volume:'移动击球 60 球',
+            goal:'60 球击中目标区 ≥ 35',
+            homework:'跳绳 5min×3 天 + 徒手分腿垫步 100 次' },
+          { day:'self', when:'周四', code:'W4·自学B', topic:'正手长台对墙（30 秒不停）',
+            videos:[{p:'bili', t:'莫拉托格鲁《正手球，怎么打才精准》'}],
+            content:'热身10 → 技术40（连续对墙，每组30秒不停）→ 对墙30（累计300拍）→ 收操10。',
+            points:['节奏稳定优先','单一握拍/站位'],
+            volume:'300 拍',
+            goal:'对墙正手 ≥ 15 拍 达成 3 次',
+            homework:'录15秒挥拍对照《转肩动作》' },
         ],
-        weektest: [
-          '反手单边 ≥ 5 拍 达成 3 次',
-          '交替正反手 ≥ 6 拍',
-        ],
+        knowledge:{ topic:'认识四种握拍（正手为主）', badge:'知识 W4',
+          body:'常见握拍：<b>东方式（E）</b>——入门友好、上手快；<b>半西方式（SW）</b>——现代上旋主流；<b>西方式（W）</b>——极端上旋；<b>大陆式（C）</b>——发球/截击/切削用。你正手从东方式起步，发球会用大陆式。理解「握拍决定拍面角度」，就明白教练为何盯你手。',
+          media:[{i:'📺',t:'B站搜「网球握拍 东方式 半西方」'},{i:'🎬',t:'YouTube "tennis grips explained"'}] },
+        weektest:['对墙正手 ≥ 15 拍 达成 3 次','自抛上旋弹起 ≥ 腰高 70%','移动击球过网率 ≥ 60%'],
       },
       {
-        tag: 'W9',
-        title: '反手节奏与移动',
-        lessons: [
-          {
-            code: '9-1',
-            topic: '反手喂球',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《反拍突飞猛进》'},
-              {p:'yt', t:'FYB "Backhand Drill Sequence"'},
-            ],
-            content: '反手喂球 60 球',
-            points: ['反手喂球'],
-            volume: '60 球',
-            goal: '≥ 35 球过网入区',
-            homework: '看波利泰尼反手集二刷',
-          },
-          {
-            code: '9-2',
-            topic: '反手移动击球',
-            videos: [{p:'yt', t:'Top Tennis Training "Backhand Footwork"'}],
-            content: '反手移动击球 60 球',
-            points: ['反手移动'],
-            volume: '60 球',
-            goal: '≥ 30 球',
-            homework: '徒手步伐 100 次',
-          },
-          {
-            code: '9-3',
-            topic: '正反手综合喂球',
-            videos: [{p:'bili', t:'莫拉托格鲁《Increasing Power on Groundstrokes》'}],
-            content: '正反手综合喂球 80 球',
-            points: ['综合喂球', '正反手切换'],
-            volume: '80 球',
-            goal: '≥ 45 球过网',
-            homework: '录像对比',
-          },
+        tag:'W5', title:'正手节奏与底线深度',
+        lessons:[
+          { day:'coach', when:'周六', code:'W5·教练', topic:'深度控制 + 节奏（喂深球）',
+            videos:[{p:'coach', t:'教练现场：喂深球，纠正「打过发球线、落后区」的弧线与力度'},{p:'yt', t:'课前 Essential Tennis "Hit Deep with Topspin"'}],
+            content:'纠错20 → 喂多球25（底线深度专项60+，要求过发球线落后区）→ 答疑10。课后固化40：回位 + 深度。',
+            points:['底线深度','过发球线','击球后回中点'],
+            volume:'教练喂 60+；课后 60 球',
+            goal:'教练喂球落后区 ≥ 50%',
+            homework:'徒手 200 次 + 波利泰尼第01 集二刷' },
+          { day:'self', when:'周二', code:'W5·自学A', topic:'节奏化自抛（1-2-3口令）',
+            videos:[{p:'bili', t:'莫拉托格鲁《Full forehand lesson》'}],
+            content:'热身10 → 技术40（节拍器口令「1-2-3」自抛30×2组 + 随机自抛50）→ 多球30 → 收操10。',
+            points:['节拍器口令','击球节奏均匀'],
+            volume:'110 球',
+            goal:'节奏均匀回球 ≥ 70/110',
+            homework:'徒手挥拍 200 次' },
+          { day:'self', when:'周四', code:'W5·自学B', topic:'正手 + 回位',
+            videos:[{p:'yt', t:'Top Tennis Training "Recovery Footwork"'}],
+            content:'热身10 → 技术40（每击一球回中点，60球）→ 对墙30 → 收操10。录进步对比视频。',
+            points:['每球回中点','恢复站位'],
+            volume:'60 球 + 对墙 200拍',
+            goal:'每球后回中点完成率 ≥ 80%',
+            homework:'跳绳每天 5min' },
         ],
-        weektest: ['录像综合对比第 3、6、9 周三次反手挥拍'],
+        knowledge:{ topic:'发球轮换与换边规则', badge:'知识 W5',
+          body:'一整局由<b>同一人发球</b>，下一局换对手发；发球在<b>右区（Deuce court）与左区（Ad court）交替</b>，每分换一边。<b>每打完奇数局（1、3、5…）双方交换场地</b>。搞懂轮换，和朋友对打才不会「谁该发球」吵起来。',
+          media:[{i:'📺',t:'B站搜「网球 发球 换边 规则」'},{i:'🎬',t:'YouTube "tennis serving rotation rules"'}] },
+        weektest:['移动击球过网 + 落区 ≥ 65%','录正手视频与第1 周对比写3 条进步','能说清发球轮换与换边'],
       },
       {
-        tag: 'W10',
-        title: '发球启蒙',
-        lessons: [
-          {
-            code: '10-1',
-            topic: '大陆式握拍 + 抛球',
-            videos: [
-              {p:'bili', t:'波利泰尼《网球进阶教程 06 发球》'},
-              {p:'bili', t:'莫拉托格鲁《抛球—保持一致性的最佳方法》'},
-            ],
-            content: '抛球落点训练',
-            points: ['大陆式握拍', '抛球一致性'],
-            volume: '100 次',
-            goal: '80/100 落入 A4 纸大小区域',
-            homework: '客厅练抛球 100 次',
-          },
-          {
-            code: '10-2',
-            topic: '奖杯姿势 + 半挥',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《Serve Lesson at the Mouratoglou Academy》'},
-              {p:'bili', t:'莫拉托格鲁《奖杯姿势》'},
-            ],
-            content: '徒手 50 + 半挥发球 50',
-            points: ['奖杯姿势', '半挥'],
-            volume: '徒手 50 + 半挥 50',
-            goal: '30/50 入发球区',
-            homework: '徒手奖杯姿势 50 次',
-          },
-          {
-            code: '10-3',
-            topic: '全挥发球',
-            videos: [
-              {p:'yt', t:'Feel Tennis "How To Serve In Tennis In 7 Steps"'},
-              {p:'bili', t:'莫拉托格鲁《9 Tips to Serve Like a Pro》'},
-            ],
-            content: '全挥发球 60 次',
-            points: ['全挥', '7 步发球'],
-            volume: '60 次',
-            goal: '25/60 入正确发球区',
-            homework: '录发球视频',
-          },
+        tag:'W6', title:'长回合上墙 + 🎉 首次合作式对拉',
+        lessons:[
+          { day:'coach', when:'周六', code:'W6·教练', topic:'长回合喂球 + 稳定性测试',
+            videos:[{p:'coach', t:'教练现场：连续喂球拉长回合 + 力量 vs 旋转的手感区分'},{p:'bili', t:'课前 莫拉托格鲁《力量和旋转的区别》'}],
+            content:'纠错20 → 喂多球25（长回合 + 稳定性测试60球）→ 答疑10。课后固化40：对墙300拍冲30 拍。',
+            points:['稳定性优先','长回合节奏','力量 vs 旋转'],
+            volume:'教练喂 60；课后对墙 300 拍',
+            goal:'教练喂球过网率 ≥ 75%；对墙 ≥ 25 拍',
+            homework:'复盘视频 + 约同级别朋友周四对拉' },
+          { day:'self', when:'周二', code:'W6·自学A', topic:'长回合对墙冲 25 拍',
+            videos:[{p:'yt', t:'Intuitive Tennis "Wall Tennis Drills"'}],
+            content:'热身10 → 技术40（长回合对墙，冲25拍）→ 对墙30（累计400拍）→ 收操10。',
+            points:['长回合','节奏稳定'],
+            volume:'400 拍',
+            goal:'对墙 ≥ 25 拍 达成 3 次',
+            homework:'录一段对墙视频' },
+          { day:'self', when:'周四', code:'W6·自学B', topic:'🎾 首次合作式对拉（正手对正手）',
+            videos:[{p:'yt', t:'FYB "Cooperative Rallying Drill"'}],
+            content:'热身10 → 与同级别朋友「合作式对拉」40（正手对正手、慢速、腰高，目标把球稳稳喂到对方舒服位置，比谁回合长，不打赢对方）→ 自练对墙30 → 收操10。',
+            points:['慢速、腰高','稳稳喂到对方位置','比回合长，不比谁打死','有共识：合作练习非竞技'],
+            volume:'对拉 30-40 球',
+            goal:'合作式对拉连续 ≥ 5 拍 达成 3 次',
+            homework:'记录对拉最长回合数' },
         ],
-        weektest: ['发球全挥入区 ≥ 30%'],
+        knowledge:{ topic:'合作式对拉的正确打开方式', badge:'知识 W6',
+          body:'零基础和同级别对拉的最大陷阱：<b>互相喂垃圾球、满场捡球、用力打死对方</b>——回合短、坏动作互相强化。正确做法是「<b>Cooperative Rally（合作式对拉）</b>」：目标不是赢，是<b>合作把回合拉长</b>。慢速、腰高、正手对正手起步，能连 10 拍再升级。这是补「真人来球判断」的黄金练习。',
+          media:[{i:'📺',t:'B站搜「网球 对拉 合作 长回合」'},{i:'🎬',t:'YouTube "cooperative rally drill tennis"'}] },
+        weektest:['对墙正手 ≥ 25 拍','合作式对拉 ≥ 5 拍 达成 3 次','60 球喂球过网 + 入区 ≥ 45 球'],
       },
       {
-        tag: 'W11',
-        title: '发球巩固 + 截击启蒙',
-        lessons: [
-          {
-            code: '11-1',
-            topic: '发球节奏化',
-            videos: [{p:'bili', t:'莫拉托格鲁《Get Rid of Double Faults》《T 区教程》'}],
-            content: '发球节奏化 80 球',
-            points: ['节奏', '双误控制'],
-            volume: '80 球',
-            goal: '≥ 40 球入区',
-            homework: '录像发球',
-          },
-          {
-            code: '11-2',
-            topic: '正手截击',
-            videos: [
-              {p:'bili', t:'波利泰尼《04 截击》'},
-              {p:'bili', t:'莫拉托格鲁《Essential tips at the net》'},
-            ],
-            content: '正手截击 50 球（大陆式握拍、不引拍、向前送）',
-            points: ['大陆式握拍', '不引拍', '向前送'],
-            volume: '50 球',
-            goal: '击中网前墙 ≥ 30 球',
-            homework: '看波利泰尼截击集',
-          },
-          {
-            code: '11-3',
-            topic: '反手截击 + 截击交替',
-            videos: [{p:'bili', t:'莫拉托格鲁《Essential tips at the net》'}],
-            content: '反手截击 + 截击交替 50 球',
-            points: ['反手截击', '交替'],
-            volume: '50 球',
-            goal: '击中网前墙 ≥ 30 球',
-            homework: '录截击视频',
-          },
+        tag:'W7', title:'正手集成 + 反手过渡',
+        lessons:[
+          { day:'coach', when:'周六', code:'W7·教练', topic:'正手综合验收 + 反手推进',
+            videos:[{p:'coach', t:'教练现场：正手30拍验收 + 双手反手喂球推进'},{p:'bili', t:'课前 莫拉托格鲁《双手前移》'}],
+            content:'纠错20（反手细化）→ 喂多球25（正手集成60 + 反手喂球）→ 验收10。课后固化40：反手对墙。',
+            points:['正手综合','双手反手推进','反手对墙启动'],
+            volume:'教练喂 60+；课后反手 100 拍',
+            goal:'对墙正手 ≥ 30 拍；反手自抛击墙 ≥ 40/60',
+            homework:'总结前 6 周正手笔记' },
+          { day:'self', when:'周二', code:'W7·自学A', topic:'正手综合复习',
+            videos:[{p:'bili', t:'莫拉托格鲁《Ultimate Forehand Lesson》'}],
+            content:'热身10 → 技术40（对墙正手集成）→ 对墙30（累计400拍）→ 收操10。',
+            points:['综合复习','稳定深度'],
+            volume:'400 拍 + 60 球',
+            goal:'对墙 ≥ 30 拍；喂球落区 ≥ 40 球',
+            homework:'徒手挥拍 200 次' },
+          { day:'self', when:'周四', code:'W7·自学B', topic:'反手对墙启动 + 对拉（可选）',
+            videos:[{p:'bili', t:'波利泰尼《反手》全集'}],
+            content:'热身10 → 技术40（反手对墙累计100拍）→ 对墙/对拉30（有朋友则正手对拉）→ 收操10。',
+            points:['反手对墙','双手反手'],
+            volume:'反手 100 拍',
+            goal:'连续反手对墙 ≥ 3 拍 达成 3 次',
+            homework:'总结反手 5 条要点' },
         ],
-        weektest: [
-          '发球 ≥ 40/80 入区',
-          '正反截击 ≥ 25/50',
+        knowledge:{ topic:'推荐经典比赛（一）：女子标杆', badge:'知识 W7',
+          body:'看比赛是最好的「战术输入」。推荐入门必看：<b>2017澳网女单决赛 · 大小威廉姆斯</b>（力量型底线教科书）；<b>格拉芙经典集锦</b>（正手 + 步伐，女性发力典范）。看的时候别只看热闹，重点看<b>她们如何用正手压制、如何回中位</b>——正是你现在练的。',
+          media:[{i:'📺',t:'B站搜「2017 澳网 女单决赛 威廉姆斯」'},{i:'🎬',t:'YouTube "Graf forehand highlights"'}] },
+        weektest:['正手 ≥ 30 拍','反手 ≥ 3 拍','录像自评+ 看 1 场推荐比赛写3 条观察'],
+      },
+    ],
+  },
+  {
+    id:'stage3', num:3, name:'反手 + 发球', weeks:'W8-12',
+    desc:'主轴：双手反手节奏、发球启蒙、截击、综合实战。W8 起合作式对拉纳入常规。',
+    badge:'🚀 拓展期',
+    kpi:[
+      { m:'对墙反手', v:'连续 ≥ <b>10</b> 拍' },
+      { m:'正反手交替对墙', v:'连续 ≥ <b>8</b> 拍' },
+      { m:'发球入区率', v:'≥ <b>50%</b>（教练加速）' },
+      { m:'正反手截击', v:'命中 ≥ <b>60%</b>' },
+      { m:'模拟比赛', v:'完成 <b>1 局 4 分</b>' },
+      { m:'合作式对拉', v:'常规 ≥ <b>8</b> 拍' },
+    ],
+    weeks_data:[
+      {
+        tag:'W8', title:'反手稳定上墙 + 对拉常规化',
+        lessons:[
+          { day:'coach', when:'周六', code:'W8·教练', topic:'双手反手节奏 + 低位摩擦（喂多球）',
+            videos:[{p:'coach', t:'教练现场：喂反手球，纠正双反发力顺序与低位摩擦'},{p:'bili', t:'课前 莫拉托格鲁《7 步双反流畅暴力》'}],
+            content:'纠错20（双反发力）→ 喂多球25（反手上旋专项）→ 验收10。课后固化40：反手对墙 + 正反交替。',
+            points:['双手反手节奏','低位摩擦上旋','脚步转换'],
+            volume:'教练喂 80+；课后对墙 200 拍',
+            goal:'对墙反手连续 ≥ 5 拍 达成 3 次',
+            homework:'徒手反手 100 次' },
+          { day:'self', when:'周二', code:'W8·自学A', topic:'反手自抛击墙 + 正反交替',
+            videos:[{p:'yt', t:'FYB "Two-Handed Backhand Step by Step"'}],
+            content:'热身10 → 技术40（反手自抛击墙80 + 正反交替）→ 对墙30（累计300拍）→ 收操10。',
+            points:['双反节奏','正反交替','脚步转换'],
+            volume:'80 球 + 300 拍',
+            goal:'交替对墙连续 ≥ 6 拍',
+            homework:'看FYB 双反步骤二刷' },
+          { day:'self', when:'周四', code:'W8·自学B', topic:'合作式对拉（正手为主 + 少量反手）',
+            videos:[{p:'yt', t:'FYB "Cooperative Rallying Drill"'}],
+            content:'热身10 → 合作式对拉40（正手对正手为主，尝试穿插反手）→ 自练对墙30 → 收操10。',
+            points:['合作把回合拉长','慢速稳定','偶尔喂反手位'],
+            volume:'对拉 40-50 球',
+            goal:'合作式对拉连续 ≥ 8 拍',
+            homework:'记录对拉回合数进步' },
         ],
+        knowledge:{ topic:'单反 vs 双反：为什么你练双反', badge:'知识 W8',
+          body:'<b>双手反手</b>：稳定、易上手、发力借助非惯用手，<b>女性/成人入门首选</b>（你正是）；<b>单手反手</b>：优雅、覆盖范围大，但力量与稳定门槛高。理解这个选择，就不会被网上「单反好看」带偏——先把双反打扎实。',
+          media:[{i:'📺',t:'B站搜「网球 单反 双反 区别」'},{i:'🎬',t:'YouTube "one vs two handed backhand"'}] },
+        weektest:['反手单边 ≥ 5 拍 达成 3 次','正反交替 ≥ 6 拍','合作式对拉 ≥ 8 拍'],
       },
       {
-        tag: 'W12',
-        title: '综合实战',
-        lessons: [
-          {
-            code: '12-1',
-            topic: '发球 + 第 1 拍正手',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《大师讲堂 / 8 分钟发球教学》'},
-              {p:'bili', t:'莫拉托格鲁《手先动还是肩》'},
-            ],
-            content: '发球 + 第 1 拍正手 30 组',
-            points: ['发球后接正手', '第 1 拍进攻'],
-            volume: '30 组',
-            goal: '完整 30 组无失误',
-            homework: '复盘录像',
-          },
-          {
-            code: '12-2',
-            topic: '接发球 + 第 1 拍正手',
-            videos: [
-              {p:'bili', t:'莫拉托格鲁《Return of Serve 101》'},
-              {p:'yt', t:'Top Tennis Training "Beginner Match Strategy"'},
-            ],
-            content: '接发球 + 第 1 拍正手 30 组',
-            points: ['接发球', '接发后正手'],
-            volume: '30 组',
-            goal: '完整 30 组',
-            homework: '看比赛视频',
-          },
-          {
-            code: '12-3',
-            topic: '模拟比赛',
-            videos: [{p:'yt', t:'Top Tennis Training "Beginner Match Strategy"'}],
-            content: '低速球慢速半场比赛 20 分钟，每分必须一发一接一回合',
-            points: ['完整比赛流程', '一发一接一回合'],
-            volume: '20 分钟',
-            goal: '完成 1 局 4 分',
-            homework: '总结比赛经验',
-          },
+        tag:'W9', title:'反手节奏与移动',
+        lessons:[
+          { day:'coach', when:'周六', code:'W9·教练', topic:'反手移动击球 + 正反切换（喂球）',
+            videos:[{p:'coach', t:'教练现场：喂两侧球，纠正反手移动步伐与正反切换握拍'},{p:'bili', t:'课前 莫拉托格鲁《反拍突飞猛进》'}],
+            content:'纠错20 → 喂多球25（反手移动 + 正反综合80球）→ 验收10。课后固化40。',
+            points:['反手移动步伐','正反握拍切换','综合喂球'],
+            volume:'教练喂 80+',
+            goal:'综合喂球过网 ≥ 45/80',
+            homework:'看波利泰尼反手集二刷' },
+          { day:'self', when:'周二', code:'W9·自学A', topic:'反手移动自抛 + 对墙',
+            videos:[{p:'yt', t:'Top Tennis Training "Backhand Footwork"'}],
+            content:'热身10 → 技术40（反手移动自抛60）→ 对墙30 → 收操10。',
+            points:['反手移动','最后调整步'],
+            volume:'60 球 + 对墙 200拍',
+            goal:'反手移动击球过网 ≥ 30/60',
+            homework:'徒手步伐 100 次' },
+          { day:'self', when:'周四', code:'W9·自学B', topic:'合作式对拉（正反混合）+ 录像',
+            videos:[{p:'yt', t:'FYB "Cooperative Rallying Drill"'}],
+            content:'热身10 → 合作式对拉40（正反混合，喂到对方正反手位）→ 自练30 → 收操10。录反手视频。',
+            points:['正反混合对拉','稳定回球','判断来球侧'],
+            volume:'对拉 50 球',
+            goal:'混合对拉连续 ≥ 6 拍',
+            homework:'录第3/6/9 周反手对比视频，交教练' },
         ],
-        weektest: [
-          '对墙正手连续 ≥ 30 拍',
-          '对墙反手连续 ≥ 10 拍',
-          '发球入区 ≥ 50%',
-          '正反手截击 ≥ 60%',
-          '完成 1 局 4 分模拟比赛',
+        knowledge:{ topic:'推荐球星集锦（一）：底线双反教科书', badge:'知识 W9',
+          body:'练双反必看：<b>阿加西（Agassi）</b>——史上最干净的双反与接发；<b>德约科维奇双反集锦</b>——现代双反稳定性天花板。女子看 <b>阿扎伦卡 / 莎拉波娃</b> 的双反发力。看时注意<b>双手不分开、转肩带动、随挥到肩</b>——和你练的完全一致。',
+          media:[{i:'📺',t:'B站搜「阿加西 双手反手 集锦」'},{i:'🎬',t:'YouTube "Djokovic backhand highlights"'}] },
+        weektest:['录像综合对比第 3、6、9 周反手挥拍','混合对拉 ≥ 6 拍'],
+      },
+      {
+        tag:'W10', title:'发球启蒙（教练重点介入）',
+        lessons:[
+          { day:'coach', when:'周六', code:'W10·教练', topic:'发球全流程：大陆式+ 抛球 + 奖杯 + 全挥',
+            videos:[{p:'coach', t:'教练现场：发球是自学最易练歪的动作，逐帧纠抛球一致性、奖杯姿势、避免"waiter\'s serve"'},{p:'bili', t:'课前 莫拉托格鲁《抛球—保持一致性》'}],
+            content:'纠错25（抛球+奖杯姿势）→ 喂发球定型25（半挥→全挥）→ 验收10。课后固化40：发球入区专项。',
+            points:['大陆式握拍','抛球一致（落 A4 纸区域）','奖杯姿势','全挥 7 步','避免"端盘子"发球'],
+            volume:'教练课发球 80+；课后 60+',
+            goal:'教练确认奖杯姿势 + 抛球一致；全挥发球入区 ≥ 30%',
+            homework:'客厅练抛球 100 次' },
+          { day:'self', when:'周二', code:'W10·自学A', topic:'抛球一致性 + 半挥',
+            videos:[{p:'bili', t:'莫拉托格鲁《奖杯姿势》'}],
+            content:'热身10 → 技术40（抛球落点100次 + 徒手奖杯50 + 半挥50）→ 收操10。',
+            points:['抛球落A4 纸区域','奖杯姿势','半挥'],
+            volume:'抛球100 + 半挥 50',
+            goal:'抛球 80/100 落入A4 区域；半挥 30/50 入区',
+            homework:'徒手奖杯姿势 50 次' },
+          { day:'self', when:'周四', code:'W10·自学B', topic:'全挥发球 + 对拉（可选）',
+            videos:[{p:'yt', t:'Feel Tennis "How To Serve In 7 Steps"'}],
+            content:'热身10 → 技术40（全挥发球60）→ 对墙/对拉30 → 收操10。录发球视频。',
+            points:['全挥连贯','7 步节奏'],
+            volume:'全挥 60 次',
+            goal:'全挥入区 ≥ 25/60',
+            homework:'录发球视频，下周六交教练' },
         ],
+        knowledge:{ topic:'发球规则与常见违例', badge:'知识 W10',
+          body:'发球站在<b>底线后</b>，脚不能踩线/进场（否则「<b>脚误Foot Fault</b>」）；<b>两次机会</b>——一发失误可打二发，二发再失误即「<b>双误Double Fault</b>」丢分；发球必须落<b>斜对角发球区</b>；碰网重发叫「<b>Let</b>」。这些规则直接影响你练发球的落点目标。',
+          media:[{i:'📺',t:'B站搜「网球 发球 违例 脚误」'},{i:'🎬',t:'YouTube "tennis serve rules foot fault"'}] },
+        weektest:['发球全挥入区 ≥ 30%','抛球一致性 ≥ 80%','能说清脚误/双误/Let'],
+      },
+      {
+        tag:'W11', title:'发球巩固 + 截击启蒙',
+        lessons:[
+          { day:'coach', when:'周六', code:'W11·教练', topic:'发球节奏化 + 正反手截击（喂球）',
+            videos:[{p:'coach', t:'教练现场：发球节奏化验收 + 截击（大陆式、不引拍、向前送）示范喂球'},{p:'bili', t:'课前 波利泰尼《04 截击》'}],
+            content:'纠错20（发球+截击）→ 喂多球25（发球80 + 网前截击）→ 验收10。课后固化40。',
+            points:['发球节奏与双误控制','截击大陆式握拍','不引拍、向前送'],
+            volume:'教练发球 80 + 截击 50',
+            goal:'发球入区 ≥ 40/80；截击命中 ≥ 30/50',
+            homework:'录像发球 + 看波利泰尼截击集' },
+          { day:'self', when:'周二', code:'W11·自学A', topic:'发球节奏化固化',
+            videos:[{p:'bili', t:'莫拉托格鲁《Get Rid of Double Faults》'}],
+            content:'热身10 → 技术40（发球节奏化80球）→ 收操10 + 核心训练。',
+            points:['节奏一致','减少双误'],
+            volume:'80 球',
+            goal:'发球入区 ≥ 40/80',
+            homework:'录像发球' },
+          { day:'self', when:'周四', code:'W11·自学B', topic:'截击对墙 + 对拉',
+            videos:[{p:'bili', t:'莫拉托格鲁《Essential tips at the net》'}],
+            content:'热身10 → 技术40（正反手截击对墙50）→ 对拉30（合作式）→ 收操10。',
+            points:['截击不引拍','向前送','正反交替'],
+            volume:'截击 50 + 对拉',
+            goal:'截击击中网前墙 ≥ 30/50',
+            homework:'录截击视频' },
+        ],
+        knowledge:{ topic:'网球礼仪与场地规矩', badge:'知识 W11',
+          body:'上场先懂礼仪：<b>对方发球/击球时保持安静，别在回合中走动</b>；捡球用脚勾或递到对方手边；比分报「自己在前」；<b>界内界外有争议时以对方判断为准</b>（友谊赛惯例）；结束握手/touch racket。丽人客户里不少人打网球社交，这些规矩你懂了也是谈资 🐱。',
+          media:[{i:'📺',t:'B站搜「网球礼仪 规矩 新手」'},{i:'🎬',t:'YouTube "tennis etiquette for beginners"'}] },
+        weektest:['发球 ≥ 40/80 入区','正反截击 ≥ 30/50','了解基本上场礼仪'],
+      },
+      {
+        tag:'W12', title:'综合实战 + 首次模拟比赛',
+        lessons:[
+          { day:'coach', when:'周六', code:'W12·教练', topic:'发球+第1拍 / 接发+第1拍 组合 + 陪打',
+            videos:[{p:'coach', t:'教练现场：发球接第1拍正手组合、接发球组合，教练当陪练做真实来回'},{p:'bili', t:'课前 莫拉托格鲁《Return of Serve 101》'}],
+            content:'纠错15→ 组合喂球30（发球+第1拍 / 接发+第1拍各30组）→ 陪打模拟15。课后固化40：半场模拟比赛。',
+            points:['发球后接正手','接发球站位','第1拍进攻','完整回合流程'],
+            volume:'组合 60 组 + 模拟比赛',
+            goal:'完整组合无失误 ≥ 25/30；完成 1 局 4 分',
+            homework:'复盘录像 + 看1 场入门比赛战术' },
+          { day:'self', when:'周二', code:'W12·自学A', topic:'发球+第1拍自练',
+            videos:[{p:'yt', t:'Top Tennis Training "Beginner Match Strategy"'}],
+            content:'热身10 → 技术40（发球+第1拍正手30组）→ 对墙30 → 收操10。',
+            points:['发球接正手','第1拍衔接'],
+            volume:'30 组',
+            goal:'完整 30 组',
+            homework:'看比赛视频' },
+          { day:'self', when:'周四', code:'W12·自学B', topic:'与朋友慢速半场模拟比赛',
+            videos:[{p:'yt', t:'Top Tennis Training "Beginner Match Strategy"'}],
+            content:'热身10 → 与朋友慢速半场比赛40（每分一发一接一回合，用真实计分）→ 复盘10。',
+            points:['完整比赛流程','真实计分','一发一接一回合'],
+            volume:'40min比赛',
+            goal:'完成 1 局 4 分模拟比赛',
+            homework:'总结比赛经验' },
+        ],
+        knowledge:{ topic:'推荐经典比赛（二）：意志与战术', badge:'知识 W12',
+          body:'阶段收尾看两场「战术脑」比赛：<b>2019温网决赛 · 德约vs费德勒</b>（关键分处理、心态）；<b>2012澳网决赛 · 德约vs纳达尔</b>（史诗级底线消耗，看落点与耐心）。你刚打完第一场模拟比赛，带着「我该怎么赢一分」的问题再看，收获完全不同。',
+          media:[{i:'📺',t:'B站搜「2019 温网 决赛 德约 费德勒」'},{i:'🎬',t:'YouTube "2012 Australian Open final highlights"'}] },
+        weektest:['对墙正手 ≥ 30 拍','对墙反手 ≥ 10 拍','发球入区 ≥ 50%','正反手截击 ≥ 60%','完成 1 局 4 分模拟比赛'],
       },
     ],
   },
 ];
 
+/* ============================================================
+   STAGES 4-6（阶段概览版：分工 + 量化KPI + 每周知识）
+   ============================================================ */
 const ADVANCED_STAGES = [
   {
-    id: 'stage4',
-    num: 4,
-    name: '发球与接发球深化',
-    range: 'W13-16 · 4 周',
-    color: '#5A7A1F',
-    videos: [
-      '莫拉托格鲁系列《Kick serve THE BASICS》《The slice serve simplified》《How To Improve Your Kick Serve》',
-      'Intuitive Tennis "Modern Serve" 全播放列表',
-      'Feel Tennis "Serve Toss Consistency"、"Avoid Waiter\'s Serve"',
+    id:'stage4', num:4, name:'发球与接发球深化', range:'W13-16 · 4 周', color:'#5A7A1F',
+    coach:'每周六：发球逐帧纠错（上旋发球kick / 切削发球slice）+ 喂接发球 + 发球加速的手感建立。发球是最需要真人盯的动作，此阶段教练价值最大。',
+    self:'周二=发球入区专项 +抛球一致性；周四=接发球反应 + 合作式对拉（对拉里加入"发球-接发"起手）。',
+    videos:['教练现场：kick serve / slice serve 分解示范','莫拉托格鲁《Kick serve THE BASICS》《The slice serve simplified》','Feel Tennis "Serve Toss Consistency"、"Avoid Waiter\'s Serve"'],
+    kpi:[
+      { m:'一发入区率', v:'≥ <b>60%</b>' },
+      { m:'二发上旋入区', v:'≥ <b>70%</b>' },
+      { m:'接发深度过底线', v:'≥ <b>30%</b>' },
+      { m:'发球+第1拍组合', v:'成功 ≥ <b>70%</b>' },
     ],
-    goals: ['一发入区 60%', '二发上旋入区 70%', '接发深度过底线 30%'],
-    weekly: '1 次发球技术课 / 1 次接发球+反应课 / 1 次发球+第 1 拍组合课',
+    weekly:'周六教练课（发球技术）/ 周二自学（发球入区专项）/ 周四自学（接发+对拉）',
+    knowledge:[
+      { w:'W13', topic:'一发 vs 二发的策略', body:'<b>一发</b>求速度与压制、可冒险；<b>二发</b>求稳定与旋转、不能双误。理解「二发上旋高容错」，你才明白为何要练 kick serve。' },
+      { w:'W14', topic:'球场类型：硬地/红土/草地', body:'<b>硬地</b>——弹速均衡（多数城市球场、你主场地）；<b>红土</b>——慢、高弹、利于底线相持；<b>草地</b>——快、低弹、利发球上网。理解场地影响战术。' },
+      { w:'W15', topic:'推荐球星集锦（二）：发球模板', body:'看<b>费德勒发球</b>（节奏与放松的典范，非力量型）、<b>大威廉姆斯发球</b>（女子发球标杆）。重点看抛球一致性与全身协调，而非用力。' },
+      { w:'W16', topic:'ATP/WTA 与四大满贯', body:'职业巡回赛：男子 <b>ATP</b>、女子 <b>WTA</b>；<b>四大满贯</b>=澳网(硬)/法网(红土)/温网(草)/美网(硬)。了解体系，看比赛更有代入感。' },
+    ],
   },
   {
-    id: 'stage5',
-    num: 5,
-    name: '战术与移动',
-    range: 'W17-24 · 8 周',
-    color: '#7A9A4F',
-    videos: [
-      '波利泰尼第 07 集《处理与站位》、第 10 集《得分》、第 11 集《得分与战术》',
-      'Essential Tennis "Singles Strategy" 系列',
-      '莫拉托格鲁《提高网球水平的三个简单技巧》',
+    id:'stage5', num:5, name:'战术 · 移动 · 切削与高压', range:'W17-24 · 8 周', color:'#7A9A4F',
+    coach:'每周六：底线深度落点控制 + 上网截击战术 + <b>反手切削</b> + <b>高压球</b>专项纠错 + 教练陪打 6 局短盘（真实对抗中纠战术选择）。',
+    self:'周二=底线深度/落点/切削专项 + 移动体能；周四=🔥合作式对拉升级为"半竞技对打"（真人对手成为主力训练，教练喂球退居技术微调）。',
+    videos:['教练现场：单打站位、反手切削、高压球、6 局短盘陪打','波利泰尼第07集《处理与站位》、第10/11集《得分与战术》','Essential Tennis "Singles Strategy" 系列、"Slice Backhand"、"Overhead Smash"'],
+    focus:[
+      { name:'反手切削（Slice）', week:'W19-20', desc:'大陆式握拍、高到低、拍面略仰、向前送。用于变节奏、防守救球、上网过渡。教练喂球定型 → 自学对墙固化。', goal:'切削过网入区 ≥ 60%，落点偏低不冒高' },
+      { name:'高压球（Overhead Smash）', week:'W21-22', desc:'侧身、非持拍手指球、类发球动作下压。应对对手挑高球，网前必备。教练抛高球喂练。', goal:'高压命中场内 ≥ 50%，不放跑高球' },
     ],
-    goals: ['能打 6 局短盘比赛', '正手攻反手防的基础战术'],
-    weekly: '1 次底线深度课 / 1 次上网+截击课 / 1 次实战 6 局',
+    kpi:[
+      { m:'完整短盘', v:'能打完 <b>6 局</b>' },
+      { m:'底线落点控制', v:'指定区域命中 ≥ <b>50%</b>' },
+      { m:'反手切削', v:'过网入区 ≥ <b>60%</b>' },
+      { m:'高压球', v:'命中场内 ≥ <b>50%</b>' },
+      { m:'真人对打回合', v:'稳定 ≥ <b>10</b> 拍' },
+    ],
+    weekly:'周六教练课（战术+切削/高压+陪打）/ 周二自学（落点+切削+体能）/ 周四真人对打（核心）',
+    knowledge:[
+      { w:'W17', topic:'单打基本站位与回中', body:'击球后回到「<b>本方场地中点略偏来球反侧</b>」，覆盖对手回球角度。这是所有战术的地基。' },
+      { w:'W18', topic:'战术一：深度压制', body:'把球打<b>深（过发球线、贴底线）</b>逼对手退防、减少其进攻——初学者最有效的一招。' },
+      { w:'W19', topic:'技术补强：反手切削（Slice）', body:'<b>大陆式握拍</b>，拍面略仰、<b>高到低向前送</b>，球带下旋、飞行低平。用途：<b>变节奏打乱对手、防守救高球、上网过渡</b>。本周教练开始喂球定型。是单反选手的主武器、双反选手的救急球。' },
+      { w:'W20', topic:'战术二：打开角度', body:'用<b>斜线（cross-court）</b>把对手拉出场外，再打<b>直线（down the line）</b>空档得分。切削可用来配合变线。' },
+      { w:'W21', topic:'技术补强：高压球（Overhead Smash）', body:'对手挑高球时的杀招：<b>侧身、非持拍手指向来球、类发球动作向下压</b>。网前不会高压，一被挑就丢分。本周教练抛高球专项喂练——<b>3.0 网前/双打的必备技术</b>。' },
+      { w:'W22', topic:'战术三：攻反手 + 变化球', body:'持续<b>喂到对方反手位</b>制造失误；穿插<b>放小球（Drop Shot）</b>与<b>挑高球（Lob）</b>作变化——放小球骗前、挑高球破网前，是 3.0 的加分手段（不单列专项，比赛中相机使用）。' },
+      { w:'W23', topic:'双打入门站位 + 关键分心态', body:'双打「<b>一上一下 / 两上两下</b>」站位与跑位（社交球局多为双打，你的截击+高压正好派上用场）。关键分（Deuce、盘点）先求<b>稳定过网+打深</b>，别急着打制胜球——业余比赛多输在急躁。' },
+      { w:'W24', topic:'技术清单自查 + NTRP 3.0', body:'<b>3.0 技术全清单</b>：正手上旋 ✓ 双反上旋 ✓ 发球(平/上旋/切削) ✓ 接发 ✓ 正反截击 ✓ 反手切削 ✓ 高压 ✓。对照 <b>3.0 标准</b>（稳定中速对拉、发球有方向、有基本切削与网前处理、能打完整比赛）查漏补缺。' },
+    ],
   },
   {
-    id: 'stage6',
-    num: 6,
-    name: '比赛与上旋武器化',
-    range: 'W25-36 · 12 周',
-    color: '#E76F51',
-    videos: [
-      '波利泰尼第 11 集《得分与战术》、第 08 集《双打配合》',
-      '莫拉托格鲁《Roger Federer Serve Analysis》、《Full forehand lesson》二刷',
-      'Top Tennis Training "Match Play Tactics"',
+    id:'stage6', num:6, name:'比赛与上旋武器化', range:'W25-36 · 12 周', color:'#E76F51',
+    coach:'每周六：正手武器化（加速+落点）专项纠错 + 赛前模拟陪打 + 针对性补短。临近比赛时教练帮你做战术复盘。',
+    self:'周二=专项武器化 + 体能移动；周四=真人对打/组队打练习赛（对拉此时已是完整对抗，找不同对手拓展来球适应）。',
+    videos:['教练现场：正手武器化、赛前战术演练','波利泰尼第11集《得分与战术》、第08集《双打配合》','Top Tennis Training "Match Play Tactics"'],
+    kpi:[
+      { m:'正手得分武器', v:'主动进攻成功率 ≥ <b>50%</b>' },
+      { m:'一发得分率', v:'≥ <b>40%</b>' },
+      { m:'完整比赛', v:'报名并完成 <b>1 次业余 3.0 比赛</b>' },
+      { m:'非受迫失误', v:'单盘控制在 <b>合理范围</b>' },
     ],
-    goals: ['报名一次业余 3.0 级别小比赛', '正手成为得分武器'],
-    weekly: '1 次专项武器化 / 1 次体能+移动 / 1 次实战或比赛',
+    weekly:'周六教练课（武器化+陪打）/ 周二自学（专项+体能）/ 周四真人练习赛',
+    knowledge:[
+      { w:'W25', topic:'什么是"武器球"', body:'把<b>正手</b>练成能主动打穿对手的一拍：靠<b>上旋深度 + 落点角度 + 适度加速</b>，而非蛮力。' },
+      { w:'W26', topic:'发球局与破发局思路', body:'自己发球局求<b>稳守拿分</b>；对方发球局（破发局）先<b>把球接进场</b>、拖入相持找机会。' },
+      { w:'W27', topic:'推荐球星集锦（三）：现代正手', body:'看 <b>纳达尔正手上旋</b>（极致上旋落点）、<b>阿尔卡拉斯</b>（现代全能正手）。你的武器化模板。' },
+      { w:'W28', topic:'比赛热身流程', body:'赛前标准热身：慢跑→动态拉伸→对拉由慢到快→发球找手感。养成流程稳定心态。' },
+      { w:'W29', topic:'读懂对手 + 经典战术博弈', body:'开局前几分观察对手<b>正反手强弱、移动短板、发球习惯</b>，据此定战术。可看 <b>2008温网决赛 · 费德勒vs纳达尔</b>（史上最佳之一），学两种打法如何用落点与耐心互相博弈。' },
+      { w:'W30', topic:'装备进阶：拍线与磅数', body:'磅数低=弹力大更省力（初学友好）；磅数高=控制好但费力。女性入门建议<b>偏低磅数</b>，护手臂。' },
+      { w:'W31', topic:'伤病预防：网球肘', body:'<b>网球肘</b>多因握拍过紧/发力错误。保持放松握拍、加强前臂与核心，出现疼痛立即降磅休息。' },
+      { w:'W32', topic:'比赛礼仪与争议处理', body:'自己半场的球自己判、有疑问判给对方；报分清晰。业余比赛风度比输赢更被记住。' },
+      { w:'W33', topic:'推荐经典比赛（四）：女子现代', body:'<b>2022美网 · 高芙/斯瓦泰克</b> 等现代女子比赛，看当代女子底线+发球体系，最贴近你的目标画像。' },
+      { w:'W34', topic:'赛前一周的减量', body:'赛前一周<b>减量保质</b>：降低训练量、保证休息，只做手感维持，避免疲劳带伤上场。' },
+      { w:'W35', topic:'赛后复盘方法', body:'比赛录像/回忆，统计<b>双误、非受迫失误、制胜分</b>，找出下阶段最该补的一项。' },
+      { w:'W36', topic:'长期进阶路线（3.0→3.5）', body:'达成3.0 后，下一步练<b>发球上网、切削的进攻性运用、二发攻击性、放小球/挑高球的战术组合</b>，向 3.5 迈进。给自己下一张地图。' },
+    ],
   },
 ];
 
+/* ---------- 通用注意事项 ---------- */
 const NOTICES = [
-  {n:1, t:'<b>录像复盘</b>每两周一次，对比初版，重点看击球点位置、收拍位置、转肩幅度。'},
-  {n:2, t:'如<b>肩/肘/腕疼痛</b>，立即停止当周技术课，仅做颠球和徒手训练，并降低拍线磅数 2-3 磅。'},
-  {n:3, t:'女性学员特别提醒：<b>核心和腿部训练</b>每周加 2 次（深蹲、平板、弓步），避免依赖手臂发力。'},
-  {n:4, t:'找不到具体 UP 主视频时的<b>兜底搜索词</b>：<br>· B 站："网球 0基础 入门"、"网球入门课 17 集"、"网球进阶 45 集"<br>· YouTube："tennis lesson for beginners" + 具体动作'},
+  {n:1, t:'<b>周六闭环</b>：每周六把上周自学日录的视频带给教练看，形成「练→录→教练纠→再练」闭环，这是教练辅助版价值的核心。'},
+  {n:2, t:'<b>录像复盘</b>每周至少 1 次（自学日B），重点看击球点位置、收拍位置、转肩幅度，对比初版进步。'},
+  {n:3, t:'<b>自学日不学新动作</b>：自学日只固化教练当周纠正过的点，不自行引入新技术，避免与教练教学冲突、把错误动作练进定型。'},
+  {n:4, t:'<b>合作式对拉纪律</b>：W6 起可加同级别朋友对拉，但必须是「合作把回合拉长」而非竞技对打，慢速、腰高、比回合数。找不到朋友就跳过，不强求。'},
+  {n:5, t:'如<b>肩/肘/腕疼痛</b>，立即停止当周技术课，仅做颠球和徒手训练，并降低拍线磅数 2-3 磅；及时告知教练调整。'},
+  {n:6, t:'女性学员特别提醒：<b>核心和腿部训练</b>每周加 2 次（深蹲、平板、弓步），避免依赖手臂发力。'},
+  {n:7, t:'找不到具体视频时的<b>兜底搜索词</b>：B 站「网球 0基础 入门」「网球入门课 17 集」；YouTube「tennis lesson for beginners」+ 具体动作。'},
 ];
 
 </script>
 <script>
 /* ============================================================
-   网球训练手册 - 渲染逻辑
+   网球训练手册 · 教练辅助版 · 渲染逻辑
    ============================================================ */
+const LS_KEY = 'tennis-coach-progress-v2';
+function getState(){ try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}');}catch(e){return{};} }
+function setState(s){ localStorage.setItem(LS_KEY, JSON.stringify(s)); }
+function makeId(stage,week,lesson,idx){ return `${stage}::${week}::${lesson}::${idx}`; }
 
-const LS_KEY = 'tennis-training-progress-v1';
-
-function getState() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); }
-  catch (e) { return {}; }
-}
-function setState(s) { localStorage.setItem(LS_KEY, JSON.stringify(s)); }
-
-function makeId(stage, week, lesson, idx) {
-  return `${stage}::${week}::${lesson}::${idx}`;
-}
-
-// ============ 渲染视频列表 ============
-function renderVideos(videos) {
-  if (!videos || !videos.length) return '';
-  return `<div class="videos">${videos.map(v => `
+/* ---------- 视频列表 ---------- */
+function renderVideos(videos){
+  if(!videos||!videos.length) return '';
+  return `<div class="videos">${videos.map(v=>`
     <div class="video platform-${v.p}">
-      <span class="video-icon">${v.p==='yt'?'YT':'B'}</span>
+      <span class="video-icon">${v.p==='yt'?'YT':v.p==='bili'?'B':'🎾'}</span>
       <span class="video-text">${v.t}</span>
     </div>`).join('')}</div>`;
 }
 
-// ============ 渲染 checklist ============
-function renderChecklist(stage, week, lesson, items, prefix) {
-  if (!items || !items.length) return '';
-  const state = getState();
-  return `<div class="checklist-block"><div class="checklist">${items.map((it, i) => {
-    const id = makeId(stage, week, lesson, prefix + '-' + i);
-    const checked = state[id] ? 'checked' : '';
-    return `<label class="check">
-      <input type="checkbox" data-id="${id}" ${checked} onchange="toggleCheck(this)">
-      <span class="check-text">${it}</span>
-    </label>`;
+/* ---------- checklist ---------- */
+function renderChecklist(stage,week,lesson,items,prefix){
+  if(!items||!items.length) return '';
+  const state=getState();
+  return `<div class="checklist-block"><div class="checklist">${items.map((it,i)=>{
+    const id=makeId(stage,week,lesson,prefix+'-'+i);
+    const checked=state[id]?'checked':'';
+    return `<label class="check"><input type="checkbox" data-id="${id}" ${checked} onchange="toggleCheck(this)"><span class="check-text">${it}</span></label>`;
   }).join('')}</div></div>`;
 }
 
-// ============ 渲染一节课 ============
-function renderLesson(stage, week, lesson) {
-  const code = `<span class="lesson-code">${lesson.code}</span>`;
+/* ---------- 周节奏卡（rhythm） ---------- */
+function renderRhythm(){
+  const el=document.getElementById('rhythmContainer');
+  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" class="rhythm-grid">${
+    RHYTHM.map(r=>`
+    <div style="background:#fff;border:1px solid var(--line);border-left:4px solid ${r.role==='coach'?'var(--coach)':'var(--self)'};border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span class="day-chip ${r.role}">${r.role==='coach'?'🎾 教练课':'📖 自学'} · ${r.day}</span>
+        <span class="day-when">${r.dur}</span>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">${r.title}</div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:8px">${r.desc}</div>
+      <div style="font-size:12.5px;color:var(--ink3);line-height:1.6;border-top:1px dashed var(--line);padding-top:8px">💡 ${r.tips}</div>
+    </div>`).join('')
+  }</div>`;
+}
+
+/* ---------- 资源 ---------- */
+function renderResources(){
+  const el=document.getElementById('resourcesContainer');
+  const coachCard=RESOURCES.coach.cards.map(c=>`
+    <div class="resource-card coach">
+      <h3><span class="platform-tag">${c.tag}</span><span class="channel-name">${c.name}</span></h3>
+      <div class="meta">${c.meta}</div>
+      <div>${c.kw.map(k=>`<span class="keyword">${k}</span>`).join('')}</div>
+    </div>`).join('');
+  const bili=RESOURCES.bili.map(c=>`
+    <div class="resource-card bili">
+      <h3><span class="platform-tag">BILI</span><span class="channel-name">${c.name}</span></h3>
+      <div class="meta">${c.meta}</div>
+      <div>${c.kw.map(k=>`<span class="keyword">${k}</span>`).join('')}</div>
+    </div>`).join('');
+  const yt=RESOURCES.yt.map(c=>`
+    <div class="resource-card yt">
+      <h3><span class="platform-tag">YT</span><span class="channel-name">${c.name}</span></h3>
+      <div class="meta">${c.meta}</div>
+      <div>${c.kw.map(k=>`<span class="keyword">${k}</span>`).join('')}</div>
+    </div>`).join('');
+  el.innerHTML=`
+    <h3 style="font-size:14px;font-weight:600;margin:8px 0 12px;color:var(--ink)">🎾 教练课（现场主轴）</h3>
+    <div class="resource-grid">${coachCard}</div>
+    <h3 style="font-size:14px;font-weight:600;margin:24px 0 12px;color:var(--ink)">📺 B 站频道（课前预习 / 课后复盘）</h3>
+    <div class="resource-grid">${bili}</div>
+    <h3 style="font-size:14px;font-weight:600;margin:24px 0 12px;color:var(--ink)">🎬 YouTube 频道（英文）</h3>
+    <div class="resource-grid">${yt}</div>
+    <div class="keynotes" style="margin-top:18px"><b>💡 关键说明：</b>教练辅助版下，新技术点以<b>教练现场示范为准</b>，上述视频用于课前预习与课后复盘。找不到具体 UP 主视频时，按「动作主题」到主页匹配；Essential Tennis 见官网 essentialtennis.com 的 "Lessons" 分类。</div>`;
+}
+
+/* ---------- 里程碑 ---------- */
+function renderMilestones(){
+  document.getElementById('milestonesGrid').innerHTML=
+    MILESTONES.map(m=>`<div class="ms-item"><div class="ms-week">${m.w}</div><div class="ms-desc">${m.d}</div></div>`).join('');
+}
+
+/* ---------- KPI卡 ---------- */
+function renderKPI(kpi){
+  if(!kpi||!kpi.length) return '';
+  return `<div class="kpi-block">
+    <div class="kpi-title">本阶段量化达标指标</div>
+    <div class="kpi-grid">${kpi.map(k=>`
+      <div class="kpi-item"><div class="kpi-metric">${k.m}</div><div class="kpi-value">${k.v}</div></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------- 知识块 ---------- */
+function renderKnow(k){
+  if(!k) return '';
+  const media=(k.media||[]).map(m=>`<div class="know-link"><span class="kico">${m.i}</span><span>${m.t}</span></div>`).join('');
+  return `<div class="know-block">
+    <div class="know-head"><span class="know-badge">📘 ${k.badge||'本周知识'}</span><span class="know-topic">${k.topic}</span></div>
+    <div class="know-body">${k.body}</div>
+    ${media?`<div class="know-media">${media}</div>`:''}
+  </div>`;
+}
+
+/* ---------- 一节课（含训练日类型） ---------- */
+function renderLesson(stage,week,lesson){
+  const dayCls=lesson.day==='coach'?'day-coach':'day-self';
+  const chip=`<span class="day-chip ${lesson.day}">${lesson.day==='coach'?'🎾 教练课':'📖 自学'}</span><span class="day-when">${lesson.when||''}</span>`;
   return `
-  <details class="lesson">
+  <details class="lesson ${dayCls}">
     <summary class="lesson-summary">
       <div class="lesson-left">
-        <div class="lesson-title">${code} ${lesson.topic}</div>
-        <div class="lesson-topic">${lesson.content.slice(0,60)}${lesson.content.length>60?'…':''}</div>
+        <div class="lesson-title">${chip} ${lesson.topic}</div>
+        <div class="lesson-topic">${lesson.content.slice(0,58)}${lesson.content.length>58?'…':''}</div>
       </div>
       <div class="lesson-arrow">▶</div>
     </summary>
-    <div class="lesson-body">
-      <div class="lesson-body-inner">
-        <div class="lesson-grid">
-          <div>
-            <div class="block-label">课前视频</div>
-            ${renderVideos(lesson.videos)}
-          </div>
-          <div>
-            <div class="block-label">课程内容</div>
-            <div class="block-content">${lesson.content}</div>
-          </div>
-        </div>
-
-        <div class="lesson-grid">
-          <div>
-            <div class="block-label">动作要点（自检）</div>
-            ${renderChecklist(stage, week, lesson.code, lesson.points, 'p')}
-          </div>
-          <div>
-            <div class="block-label">训练量</div>
-            <div class="block-content">${lesson.volume}</div>
-          </div>
-        </div>
-
-        <div class="lesson-grid">
-          <div class="goal-block">
-            <div class="block-label">达成目标</div>
-            ${renderChecklist(stage, week, lesson.code, [lesson.goal], 'g')}
-          </div>
-          <div class="homework-block">
-            <div class="block-label">家庭作业</div>
-            ${renderChecklist(stage, week, lesson.code, [lesson.homework], 'h')}
-          </div>
-        </div>
+    <div class="lesson-body"><div class="lesson-body-inner">
+      <div class="lesson-grid">
+        <div><div class="block-label">${lesson.day==='coach'?'教练课 / 课前视频':'课前视频'}</div>${renderVideos(lesson.videos)}</div>
+        <div><div class="block-label">课程内容</div><div class="block-content">${lesson.content}</div></div>
       </div>
-    </div>
+      <div class="lesson-grid">
+        <div><div class="block-label">动作要点（自检）</div>${renderChecklist(stage,week,lesson.code,lesson.points,'p')}</div>
+        <div><div class="block-label">训练量</div><div class="block-content">${lesson.volume}</div></div>
+      </div>
+      <div class="lesson-grid">
+        <div class="goal-block"><div class="block-label">达成目标</div>${renderChecklist(stage,week,lesson.code,[lesson.goal],'g')}</div>
+        <div class="homework-block"><div class="block-label">家庭作业</div>${renderChecklist(stage,week,lesson.code,[lesson.homework],'h')}</div>
+      </div>
+    </div></div>
   </details>`;
 }
 
-// ============ 渲染一周 ============
-function renderWeek(stage, week) {
+/* ---------- 一周 ---------- */
+function renderWeek(stage,week){
   return `
   <div class="week">
     <h3 class="week-title"><span class="week-tag">${week.tag}</span>${week.title}</h3>
-    <div class="lessons">
-      ${week.lessons.map(l => renderLesson(stage, week.tag, l)).join('')}
-    </div>
+    <div class="lessons">${week.lessons.map(l=>renderLesson(stage,week.tag,l)).join('')}</div>
+    ${renderKnow(week.knowledge)}
     <div class="weektest">
       <div class="weektest-title">周末小测（${week.tag}）</div>
-      ${renderChecklist(stage, week.tag, 'test', week.weektest, 't')}
+      ${renderChecklist(stage,week.tag,'test',week.weektest,'t')}
     </div>
   </div>`;
 }
 
-// ============ 渲染一个阶段 ============
-function renderStage(stage) {
+/* ---------- 详细阶段（1-3） ---------- */
+function renderStage(stage){
   return `
   <section class="section" id="${stage.id}">
     <div class="stage">
@@ -1203,13 +1075,19 @@ function renderStage(stage) {
         </div>
         <span class="stage-badge">${stage.badge}</span>
       </div>
-      ${stage.weeks_data.map(w => renderWeek(stage.id, w)).join('')}
+      ${renderKPI(stage.kpi)}
+      ${stage.weeks_data.map(w=>renderWeek(stage.id,w)).join('')}
     </div>
   </section>`;
 }
 
-// ============ 渲染高阶阶段（4-6） ============
-function renderAdvancedStage(s) {
+/* ---------- 高阶阶段（4-6）：分工 + KPI + 每周知识 ---------- */
+function renderAdvancedStage(s){
+  const knowGrid=(s.knowledge||[]).map(k=>`
+    <div class="know-block" style="margin-top:0">
+      <div class="know-head"><span class="know-badge">📘 ${k.w}</span><span class="know-topic">${k.topic}</span></div>
+      <div class="know-body">${k.body}</div>
+    </div>`).join('');
   return `
   <section class="section" id="${s.id}">
     <div class="simplified">
@@ -1221,98 +1099,91 @@ function renderAdvancedStage(s) {
         </div>
         <span class="stage-badge" style="background:${s.color}22;color:${s.color}">🚀 实战期</span>
       </div>
+      ${renderKPI(s.kpi)}
+      ${s.focus?`<div class="kpi-block" style="background:linear-gradient(135deg,#fdeee9,#fce4dc);border-color:#f3c9bb">
+        <div class="kpi-title" style="color:var(--coach)">⭐ 本阶段补强技术专项</div>
+        <div class="kpi-grid">${s.focus.map(f=>`
+          <div class="kpi-item" style="border-color:#f3d6cc">
+            <div class="kpi-metric" style="color:var(--coach)">${f.name} · ${f.week}</div>
+            <div class="kpi-value" style="font-weight:500;font-size:13px;line-height:1.5">${f.desc}<br><span style="color:#a55a18;font-weight:600">达标：${f.goal}</span></div>
+          </div>`).join('')}</div>
+      </div>`:''}
       <div class="lesson-grid">
-        <div>
-          <div class="block-label">主线视频</div>
-          <div class="block-content"><ul>${s.videos.map(v => `<li>${v}</li>`).join('')}</ul></div>
-        </div>
-        <div>
-          <div class="block-label">核心目标</div>
-          <div style="margin-top:6px">${s.goals.map(g => `<span class="goal-pill">${g}</span>`).join('')}</div>
-          <div class="block-label" style="margin-top:16px">每周 3 课节奏</div>
-          <div class="block-content" style="margin-top:6px">${s.weekly}</div>
-        </div>
+        <div class="rally-block" style="margin-bottom:0"><div class="block-label" style="color:var(--coach)">🎾 周六 · 教练课</div><div class="block-content" style="color:var(--ink2)">${s.coach}</div></div>
+        <div class="goal-block"><div class="block-label" style="color:var(--self)">📖 周二 / 周四 · 自学日</div><div class="block-content" style="color:var(--ink2)">${s.self}</div></div>
       </div>
+      <div class="lesson-grid">
+        <div><div class="block-label">主线资源</div><div class="block-content"><ul>${s.videos.map(v=>`<li>${v}</li>`).join('')}</ul></div></div>
+        <div><div class="block-label">每周 3 日节奏</div><div class="block-content" style="margin-top:4px">${s.weekly}</div></div>
+      </div>
+      <div class="block-label" style="margin-top:6px">本阶段每周网球知识</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px">${knowGrid}</div>
     </div>
   </section>`;
 }
 
-// ============ 渲染注意事项 ============
-function renderNotices() {
+/* ---------- 注意事项 ---------- */
+function renderNotices(){
   return `
   <section class="section" id="notices">
     <span class="section-eyebrow">⚠ SAFETY & TIPS</span>
     <h2 class="section-title">通用注意事项</h2>
     <p class="section-desc">写在每次训练前过一眼，避免受伤与瓶颈。</p>
     <div class="notice-list">
-      ${NOTICES.map(n => `
-        <div class="notice-item">
-          <div class="notice-num">${n.n}</div>
-          <div class="notice-text">${n.t}</div>
-        </div>`).join('')}
+      ${NOTICES.map(n=>`<div class="notice-item"><div class="notice-num">${n.n}</div><div class="notice-text">${n.t}</div></div>`).join('')}
     </div>
-    <div class="keynotes" style="margin-top:18px">
-      <b>💡 关键说明：</b>本手册以「<b>冠军教练-莫拉托格鲁</b>」+「<b>波利泰尼 12 集</b>」+ YouTube 四大频道为主轴。"网球孙大圣""球技研究所""小胖爱打球"公开搜索结果中目录不完整，请在 B 站对应 UP 主主页按"动作主题"匹配视频。"Essential Tennis" 偏 Q&amp;A，请访问其官网 essentialtennis.com 的 "Lessons" 分类页找按动作分类的视频。"Top Tennis Training" 公开播放列表完整覆盖正反手发球，搜"Top Tennis Training Beginner"。
-    </div>
+    <div class="keynotes" style="margin-top:18px"><b>💡 编制说明：</b>本手册在原「零基础成人女性网球自学训练手册」基础上，升级为<b>教练辅助版</b>——每周 1 节周六 1对1 教练课（纠错 + 喂多球+ 课后固化）+ 周二/周四 2 个90min 自学日，新增各阶段量化指标、每周网球知识、W6/W8/W17 三段式合作对拉时间轴。<b>技术覆盖已补齐至业余3.0 完整清单</b>：正手/双反上旋、发球(平击/上旋/切削)、接发、正反截击、<b>反手切削(W19-20)</b>、<b>高压球(W21-22)</b>，放小球/挑高球作战术变化融入。编制：Stella · 丽人行业销售。</div>
   </section>`;
 }
 
-// ============ 主渲染 ============
-function render() {
-  const main = document.getElementById('stagesContainer');
-  main.innerHTML =
+/* ---------- 主渲染 ---------- */
+function render(){
+  renderRhythm();
+  renderResources();
+  renderMilestones();
+  document.getElementById('stagesContainer').innerHTML=
     STAGES.map(renderStage).join('') +
     ADVANCED_STAGES.map(renderAdvancedStage).join('') +
     renderNotices();
   updateProgress();
 }
 
-// ============ 进度条 ============
-function updateProgress() {
-  const state = getState();
-  const total = document.querySelectorAll('input[type="checkbox"][data-id]').length;
-  const done = Object.values(state).filter(Boolean).length;
-  const pct = total ? Math.round(done / total * 100) : 0;
-  document.getElementById('progressNum').textContent = pct + '%';
-  document.getElementById('progressCount').textContent = done;
-  document.getElementById('progressTotal').textContent = total;
-  document.getElementById('progressFill').style.width = pct + '%';
+/* ---------- 进度条 ---------- */
+function updateProgress(){
+  const state=getState();
+  const total=document.querySelectorAll('input[type="checkbox"][data-id]').length;
+  const done=Object.values(state).filter(Boolean).length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('progressNum').textContent=pct+'%';
+  document.getElementById('progressCount').textContent=done;
+  document.getElementById('progressTotal').textContent=total;
+  document.getElementById('progressFill').style.width=pct+'%';
 }
-
-function toggleCheck(el) {
-  const state = getState();
-  state[el.dataset.id] = el.checked;
-  setState(state);
-  updateProgress();
-}
-
-function resetProgress() {
-  if (confirm('确定要重置所有打卡进度吗？此操作不可恢复。')) {
+function toggleCheck(el){ const s=getState(); s[el.dataset.id]=el.checked; setState(s); updateProgress(); }
+function resetProgress(){
+  if(confirm('确定要重置所有打卡进度吗？此操作不可恢复。')){
     localStorage.removeItem(LS_KEY);
-    document.querySelectorAll('input[type="checkbox"][data-id]').forEach(c => c.checked = false);
+    document.querySelectorAll('input[type="checkbox"][data-id]').forEach(c=>c.checked=false);
     updateProgress();
   }
 }
-
-function exportProgress() {
-  const state = getState();
-  const total = document.querySelectorAll('input[type="checkbox"][data-id]').length;
-  const done = Object.values(state).filter(Boolean).length;
-  const text = `网球训练手册 · 进度报告
+function exportProgress(){
+  const state=getState();
+  const total=document.querySelectorAll('input[type="checkbox"][data-id]').length;
+  const done=Object.values(state).filter(Boolean).length;
+  const text=`网球训练手册·教练辅助版 · 进度报告
 数据时点：${new Date().toLocaleString('zh-CN')}
 完成度：${done} / ${total}（${total?Math.round(done/total*100):0}%）
+编制：Stella · 丽人行业销售
 
-${Object.entries(state).filter(([,v]) => v).map(([k]) => '✓ ' + k.replace(/::/g, ' / ')).join('\n') || '（暂无打卡）'}
+${Object.entries(state).filter(([,v])=>v).map(([k])=>'✓ '+k.replace(/::/g,' /')).join('\n')||'（暂无打卡）'}
 `;
-  const blob = new Blob([text], {type:'text/plain'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `tennis-progress-${new Date().toISOString().slice(0,10)}.txt`;
-  a.click();
+  const blob=new Blob([text],{type:'text/plain'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`tennis-coach-progress-${new Date().toISOString().slice(0,10)}.txt`; a.click();
   URL.revokeObjectURL(url);
 }
-
 document.addEventListener('DOMContentLoaded', render);
 
 </script>
